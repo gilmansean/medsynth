@@ -1,0 +1,1 @@
+Still lots to set up and do.  Eventually this will be a multi module project.  Right now the `backend/` module is the only one with real code in it.  The rest are just stubbed out.
