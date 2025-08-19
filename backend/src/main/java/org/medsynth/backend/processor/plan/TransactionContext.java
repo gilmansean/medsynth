@@ -53,7 +53,7 @@ public class TransactionContext {
     }
 
     public void push(TransactionEntry<?> step) {
-        if(step!= null) {
+        if (step != null) {
             applied.push(step);
         }
     }

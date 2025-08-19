@@ -3,13 +3,13 @@ package org.medsynth.backend.servlet.http;
 import jakarta.servlet.ServletInputStream;
 import jakarta.servlet.http.HttpServletRequest;
 import org.junit.jupiter.api.Test;
-import org.mockito.Mockito;
 
 import java.io.ByteArrayInputStream;
 import java.io.IOException;
 
 import static org.junit.jupiter.api.Assertions.*;
-import static org.mockito.Mockito.*;
+import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.when;
 
 class CachedBodyHttpServletRequestTest {
 
@@ -17,40 +17,6 @@ class CachedBodyHttpServletRequestTest {
     void testGetInputStreamReadsCachedBody() throws IOException {
         // Arrange
         String requestBody = "test body";
-        HttpServletRequest mockRequest = mock(HttpServletRequest.class);
-        when(mockRequest.getInputStream()).thenReturn(createServletInputStream(requestBody));
-
-        CachedBodyHttpServletRequest cachedRequest = new CachedBodyHttpServletRequest(mockRequest);
-
-        // Act
-        ServletInputStream servletInputStream = cachedRequest.getInputStream();
-        byte[] result = servletInputStream.readAllBytes();
-
-        // Assert
-        assertNotNull(result);
-        assertArrayEquals(requestBody.getBytes(), result);
-    }
-
-    @Test
-    void testGetInputStreamIsReadyAlwaysTrue() throws IOException {
-        // Arrange
-        String requestBody = "ready";
-        HttpServletRequest mockRequest = mock(HttpServletRequest.class);
-        when(mockRequest.getInputStream()).thenReturn(createServletInputStream(requestBody));
-
-        CachedBodyHttpServletRequest cachedRequest = new CachedBodyHttpServletRequest(mockRequest);
-
-        // Act
-        ServletInputStream servletInputStream = cachedRequest.getInputStream();
-
-        // Assert
-        assertTrue(servletInputStream.isReady());
-    }
-
-    @Test
-    void testGetInputStreamReadsCorrectlyWhenEmpty() throws IOException {
-        // Arrange
-        String requestBody = "";
         HttpServletRequest mockRequest = mock(HttpServletRequest.class);
         when(mockRequest.getInputStream()).thenReturn(createServletInputStream(requestBody));
 
@@ -89,5 +55,39 @@ class CachedBodyHttpServletRequestTest {
                 return byteArrayInputStream.read();
             }
         };
+    }
+
+    @Test
+    void testGetInputStreamIsReadyAlwaysTrue() throws IOException {
+        // Arrange
+        String requestBody = "ready";
+        HttpServletRequest mockRequest = mock(HttpServletRequest.class);
+        when(mockRequest.getInputStream()).thenReturn(createServletInputStream(requestBody));
+
+        CachedBodyHttpServletRequest cachedRequest = new CachedBodyHttpServletRequest(mockRequest);
+
+        // Act
+        ServletInputStream servletInputStream = cachedRequest.getInputStream();
+
+        // Assert
+        assertTrue(servletInputStream.isReady());
+    }
+
+    @Test
+    void testGetInputStreamReadsCorrectlyWhenEmpty() throws IOException {
+        // Arrange
+        String requestBody = "";
+        HttpServletRequest mockRequest = mock(HttpServletRequest.class);
+        when(mockRequest.getInputStream()).thenReturn(createServletInputStream(requestBody));
+
+        CachedBodyHttpServletRequest cachedRequest = new CachedBodyHttpServletRequest(mockRequest);
+
+        // Act
+        ServletInputStream servletInputStream = cachedRequest.getInputStream();
+        byte[] result = servletInputStream.readAllBytes();
+
+        // Assert
+        assertNotNull(result);
+        assertArrayEquals(requestBody.getBytes(), result);
     }
 }

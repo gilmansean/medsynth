@@ -120,10 +120,10 @@ public class FhirPatientHandler implements FhirHandler<Patient> {
      */
     @Override
     public void rollback(TransactionEntry<Patient> step) throws Exception {
-        if(step == null) {
+        if (step == null) {
             throw new IllegalArgumentException("TransactionEntry cannot be null");
         }
-        if(step.operation() == null) {
+        if (step.operation() == null) {
             throw new IllegalArgumentException("TransactionEntry operation cannot be null");
         }
         switch (step.operation()) {

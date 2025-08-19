@@ -2,9 +2,9 @@ package org.medsynth.backend.processor.plan;
 
 import org.hl7.fhir.r4.model.Bundle;
 import org.hl7.fhir.r4.model.Bundle.BundleEntryComponent;
-import org.hl7.fhir.r4.model.Resource;
-import org.hl7.fhir.r4.model.Patient;
 import org.hl7.fhir.r4.model.Bundle.HTTPVerb;
+import org.hl7.fhir.r4.model.Patient;
+import org.hl7.fhir.r4.model.Resource;
 import org.junit.jupiter.api.Test;
 
 import java.util.List;
@@ -34,7 +34,7 @@ class EntryIntentBuilderTest {
         List<EntryIntent<? extends Resource>> result = EntryIntentBuilder.fromTransactionOrBatch(bundle);
 
         assertEquals(1, result.size());
-        EntryIntent<? extends Resource> intent = result.get(0);
+        EntryIntent<? extends Resource> intent = result.getFirst();
         assertEquals(Action.SAVE, intent.action());
         assertEquals(Patient.class, intent.resourceType());
         assertEquals("POST", intent.eventCode());
@@ -53,7 +53,7 @@ class EntryIntentBuilderTest {
         List<EntryIntent<? extends Resource>> result = EntryIntentBuilder.fromTransactionOrBatch(bundle);
 
         assertEquals(1, result.size());
-        EntryIntent<? extends Resource> intent = result.get(0);
+        EntryIntent<? extends Resource> intent = result.getFirst();
         assertEquals(Action.UPDATE, intent.action());
         assertEquals(Patient.class, intent.resourceType());
         assertEquals("PUT", intent.eventCode());
@@ -72,7 +72,7 @@ class EntryIntentBuilderTest {
         List<EntryIntent<? extends Resource>> result = EntryIntentBuilder.fromTransactionOrBatch(bundle);
 
         assertEquals(1, result.size());
-        EntryIntent<? extends Resource> intent = result.get(0);
+        EntryIntent<? extends Resource> intent = result.getFirst();
         assertEquals(Action.DELETE, intent.action());
         assertEquals(Patient.class, intent.resourceType());
         assertEquals("DELETE", intent.eventCode());
@@ -90,7 +90,7 @@ class EntryIntentBuilderTest {
         List<EntryIntent<? extends Resource>> result = EntryIntentBuilder.fromTransactionOrBatch(bundle);
 
         assertEquals(1, result.size());
-        EntryIntent<? extends Resource> intent = result.get(0);
+        EntryIntent<? extends Resource> intent = result.getFirst();
         assertEquals(Action.UNKNOWN, intent.action());
         assertEquals(Patient.class, intent.resourceType());
         assertEquals("none", intent.eventCode());
@@ -108,7 +108,7 @@ class EntryIntentBuilderTest {
         List<EntryIntent<? extends Resource>> result = EntryIntentBuilder.fromTransactionOrBatch(bundle);
 
         assertEquals(1, result.size());
-        EntryIntent<? extends Resource> intent = result.get(0);
+        EntryIntent<? extends Resource> intent = result.getFirst();
         assertEquals(Action.RETRIEVE, intent.action());
         assertNull(intent.resourceType());
         assertEquals("GET", intent.eventCode());

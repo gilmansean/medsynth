@@ -16,7 +16,9 @@
         "name": [
           {
             "family": "Doe",
-            "given": ["John"]
+            "given": [
+              "John"
+            ]
           }
         ],
         "gender": "male",

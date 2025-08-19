@@ -16,7 +16,9 @@
         "name": [
           {
             "family": "Smith",
-            "given": ["Jane"]
+            "given": [
+              "Jane"
+            ]
           }
         ],
         "gender": "female",

@@ -28,28 +28,7 @@ public class TestUtils {
         }
         return patientJson;
     }
-    public static String getAtomicBundleJson() {
-        if (atomicBundleJson == null) {
-            try {
-                atomicBundleJson = loadTestFile("atomicbundle.json");
-            } catch (IOException e) {
-                //TODO this is a bad way to handle it but I am tired and don't care
-                atomicBundleJson = "unable to load file";
-            }
-        }
-        return atomicBundleJson;
-    }
-    public static String getNonAtomicBundleJson() {
-        if (nonAtomicBundleJson == null) {
-            try {
-                nonAtomicBundleJson = loadTestFile("nonatomicbundle.json");
-            } catch (IOException e) {
-                //TODO this is a bad way to handle it but I am tired and don't care
-                nonAtomicBundleJson = "unable to load file";
-            }
-        }
-        return nonAtomicBundleJson;
-    }
+
     public static String loadTestFile(String fileName) throws IOException {
         // Open the file as a stream from the classpath
         ClassLoader classLoader = Thread.currentThread().getContextClassLoader();
@@ -63,6 +42,30 @@ public class TestUtils {
                     .useDelimiter("\\A") // Matches the whole file
                     .next();
         }
+    }
+
+    public static String getAtomicBundleJson() {
+        if (atomicBundleJson == null) {
+            try {
+                atomicBundleJson = loadTestFile("atomicbundle.json");
+            } catch (IOException e) {
+                //TODO this is a bad way to handle it but I am tired and don't care
+                atomicBundleJson = "unable to load file";
+            }
+        }
+        return atomicBundleJson;
+    }
+
+    public static String getNonAtomicBundleJson() {
+        if (nonAtomicBundleJson == null) {
+            try {
+                nonAtomicBundleJson = loadTestFile("nonatomicbundle.json");
+            } catch (IOException e) {
+                //TODO this is a bad way to handle it but I am tired and don't care
+                nonAtomicBundleJson = "unable to load file";
+            }
+        }
+        return nonAtomicBundleJson;
     }
 
     public static String getObservationHL7() {
