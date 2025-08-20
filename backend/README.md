@@ -23,7 +23,7 @@ Key responsibilities of the backend include:
 | `/v1/patients/{patient-id}`   | `GET`    | Get details of a specific patient.       |
 | `/v1/stats/summary`           | `GET`    | Fetch analytics data from the analytics module.|
 
-📄 [View the full OpenAPI Specification](../docs/medSynthOpenApi.json)
+📄 [View the full OpenAPI Specification](./src/docs/medSynthOpenApi.json)
 
 ---
 
@@ -74,7 +74,7 @@ The backend module includes a detailed OpenAPI specification (`docs/medSynthOpen
 - **API-first design** principles are followed.
 - **Client integration** is simplified with auto-generated API clients.
 
-📄 [Explore the OpenAPI Specification](../docs/medSynthOpenApi.json)
+📄 [Explore the OpenAPI Specification](./src/docs/medSynthOpenApi.json)
 
 ---
 
@@ -104,7 +104,7 @@ The backend is designed with RESTful principles and includes the following notab
 - **GET /v1/stats/summary**  
   Connects to the analytics module to fetch and return statistical summaries and computed metrics.
 
-Refer to the complete [OpenAPI Specification](../docs/medSynthOpenApi.json) for more endpoint details.
+Refer to the complete [OpenAPI Specification](./src/docs/medSynthOpenApi.json) for more endpoint details.
 
 ---
 
