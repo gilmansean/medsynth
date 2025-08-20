@@ -23,7 +23,7 @@ Key responsibilities of the backend include:
 | `/v1/patients/{patient-id}`   | `GET`    | Get details of a specific patient.       |
 | `/v1/stats/summary`           | `GET`    | Fetch analytics data from the analytics module.|
 
-📄 [View the full OpenAPI Specification](./src/docs/medSynthOpenApi.json)
+📄 [View the full OpenAPI Specification](./src/docs/openapi/medSynthOpenApi.json)
 
 ---
 
@@ -74,11 +74,37 @@ The backend module includes a detailed OpenAPI specification (`docs/medSynthOpen
 - **API-first design** principles are followed.
 - **Client integration** is simplified with auto-generated API clients.
 
-📄 [Explore the OpenAPI Specification](./src/docs/medSynthOpenApi.json)
+📄 [Explore the OpenAPI Specification](./src/docs/openapi/medSynthOpenApi.json)
 
 ---
 
-### 2. **In-Memory Data Management**
+### 2. **JavaDocs**
+
+The backend module includes comprehensive JavaDocs that provide details about the codebase, including class descriptions, methods, and their usage.
+
+These JavaDocs are especially useful for developers working with or extending the backend module. They document methods, parameters, return types, and provide insights into the internal structure and functionality of the application.
+
+After building the project, the JavaDocs can be found at:
+
+📄 [Access the JavaDocs](./src/docs/javadocs/index.html)
+
+**How to Generate JavaDocs**:
+1. Build the project:
+   ```bash
+   ./gradlew build
+   ```
+2. JavaDocs will be generated automatically and copied to:
+   ```
+   src/docs/javadocs/
+   ```
+
+**Usage**:
+- Open the `index.html` file in a web browser to explore the documentation.
+- Use them as a reference for understanding or extending the backend module codebase.
+
+---
+
+### 3. **In-Memory Data Management**
 To ensure no persistence of Protected Health Information (PHI) and to maintain performance, the backend uses an **in-memory datastore**:
 - Data is ephemerally stored in memory during runtime.
 - No data is written to disk or permanent storage.
@@ -87,7 +113,7 @@ This design supports security, scalability, and compliance with synthetic data r
 
 ---
 
-### 3. **Endpoints and Functionality**
+### 4. **Endpoints and Functionality**
 The backend is designed with RESTful principles and includes the following notable endpoints:
 
 - **GET /v1/patients/{patient-id}**  
@@ -104,11 +130,11 @@ The backend is designed with RESTful principles and includes the following notab
 - **GET /v1/stats/summary**  
   Connects to the analytics module to fetch and return statistical summaries and computed metrics.
 
-Refer to the complete [OpenAPI Specification](./src/docs/medSynthOpenApi.json) for more endpoint details.
+Refer to the complete [OpenAPI Specification](./src/docs/openapi/medSynthOpenApi.json) for more endpoint details.
 
 ---
 
-### 4. **Zally Compliance**
+### 5. **Zally Compliance**
 The backend APIs are developed following Zally's RESTful API guidelines:
 - Consistent naming (`kebab-case` for paths, `camelCase` for properties).
 - Proper error handling (`Problem+JSON` format).
@@ -116,7 +142,7 @@ The backend APIs are developed following Zally's RESTful API guidelines:
 
 ---
 
-### 5. **Testing and CI**
+### 6. **Testing and CI**
 - Unit test cases are written using **JUnit 5** and **Mockito** for robust testing.
 - APIs are tested against the OpenAPI spec using automated tools.
 - CI pipelines, run via **GitHub Actions**, validate builds and test coverage.

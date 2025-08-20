@@ -36,11 +36,13 @@ public class MessageController {
     }
 
     /**
-     * POST /v1/ingest - Upload FHIR bundles.
-     * Process requests with content type 'application/fhir+json'.
+     * Uploads a FHIR bundle into the system. The input must comply with FHIR standards.
      *
-     * @param fhirBundle DTO unpacking the FHIR bundle provided in the request body.
-     * @return A message indicating success or error status.
+     * @param request The HTTP request containing the FHIR bundle to be processed.
+     * @return A ResponseEntity containing a success or error message, including HTTP status codes:
+     *         201 - if the FHIR bundle is uploaded successfully,
+     *         400 - if there is a bad request due to invalid input,
+     *         500 - if an internal server error occurs.
      */
     @PostMapping(consumes = "application/fhir+json")
     @Operation(

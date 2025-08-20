@@ -53,11 +53,11 @@ public class FhirPatientHandler implements FhirHandler<Patient> {
     }
 
     /**
-     * Applies the given `EntryIntent<Patient>` and processes it based on the specified action.
+     * Applies the given `EntryIntent <org.hl7.fhir.r4.model.Patient>` and processes it based on the specified action.
      * The method handles operations such as creating, updating, deleting, or retrieving a Patient.
      *
      * @param intent the intent encapsulating the action type and the patient data to be processed
-     * @return a `TransactionEntry<Patient>` object containing details about the transaction, including
+     * @return a `TransactionEntry<org.hl7.fhir.r4.model.Patient>` object containing details about the transaction, including
      * the operation performed, patient data before and after the operation, and the transaction status
      * @throws Exception if an error occurs during the operation
      */

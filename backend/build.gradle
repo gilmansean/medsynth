@@ -107,7 +107,7 @@ tasks.named('build') {
 tasks.register('copyOpenAPISpec', Copy) {
     // Define source and destination
     from("$buildDir/docs/medSynthOpenApi.json") // Path to the generated OpenAPI file
-    into("$projectDir/src/docs")               // Desired destination directory
+    into("$projectDir/src/docs/openapi")               // Desired destination directory
 
     // Ensure the task runs only after the OpenAPI spec is generated
     dependsOn tasks.named('generateOpenApiDocs')
@@ -116,5 +116,38 @@ tasks.register('copyOpenAPISpec', Copy) {
 // Ensure the copyOpenAPISpec task runs after the build process
 tasks.named('build') {
     finalizedBy('copyOpenAPISpec')
+}
+
+tasks.javadoc {
+    options.encoding = 'UTF-8'     // Set encoding to UTF-8 to avoid character issues
+    options.charSet = 'UTF-8'      // Ensure the character set is UTF-8
+    options.links("https://docs.oracle.com/en/java/javase/17/docs/api/") // Link to external Javadocs (e.g., Java Standard API)
+
+    // Include private and protected methods if you want a more detailed Javadoc
+    options.memberLevel = JavadocMemberLevel.PRIVATE
+
+    // Optional: Title and header for documentation
+    options.windowTitle = "MedSynth JavaDocs"
+    options.docTitle = "MedSynth Project API Documentation"
+
+    // Suppress documentation warnings
+    options.addStringOption('Xdoclint:none', '-quiet')
+
+}
+
+// Task to copy Javadocs to the src/docs directory
+tasks.register('copyJavadocs', Copy) {
+    // Use a provider to access the output directory without issues
+    from(tasks.named('javadoc').map { it.destinationDir })
+    into("$projectDir/src/docs/javadocs")  // Target directory for copied docs
+
+    // Ensure this task depends on the Javadoc generation
+    dependsOn(tasks.named('javadoc'))
+}
+
+
+// Hook the copyJavadocs task to the build process
+tasks.named('build') {
+    finalizedBy('copyJavadocs')
 }
 

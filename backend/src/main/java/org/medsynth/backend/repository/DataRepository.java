@@ -33,11 +33,10 @@ public interface DataRepository<T extends DataObject> {
     List<T> findAll();
 
     /**
-     * Saves or updates the given entity in the repository using the specified identifier.
+     * Saves or updates a given data object in the repository with the specified identifier.
      *
-     * @param id     the unique identifier for the entity to be stored or updated
-     * @param entity the entity object to save or update in the repository
-     * @param <T>    the type of the entity, extending {@link DataObject}, managed by the repository
+     * @param id     the unique identifier of the data object to be stored or updated
+     * @param entity the data object to be saved in the repository
      */
     void save(String id, T entity);
 
