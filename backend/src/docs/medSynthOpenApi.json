@@ -1,0 +1,437 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "OpenAPI definition",
+    "version": "v0"
+  },
+  "servers": [
+    {
+      "url": "http://localhost:8080",
+      "description": "Generated server url"
+    }
+  ],
+  "paths": {
+    "/v1/patients/{patient-id}": {
+      "get": {
+        "tags": [
+          "patients-controller"
+        ],
+        "summary": "Get patient details",
+        "description": "Retrieve details of a specific patient by their unique ID.",
+        "operationId": "getPatientById",
+        "parameters": [
+          {
+            "name": "patient-id",
+            "in": "path",
+            "description": "Unique identifier of the patient",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response with the requested patient details",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/PatientDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Patient not found",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/PatientDto"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/PatientDto"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "patients-controller"
+        ],
+        "summary": "Update patient details",
+        "description": "Update the details of an existing patient by their unique identifier.",
+        "operationId": "updatePatient",
+        "parameters": [
+          {
+            "name": "patient-id",
+            "in": "path",
+            "description": "Unique identifier of the patient to be updated",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "description": "Updated patient information to save",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PatientDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successfully updated the patient details",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/PatientDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request body or parameters",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/PatientDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Patient not found",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/PatientDto"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/PatientDto"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "patients-controller"
+        ],
+        "summary": "Delete patient record",
+        "description": "Delete a patient record by their unique identifier.",
+        "operationId": "deletePatient",
+        "parameters": [
+          {
+            "name": "patient-id",
+            "in": "path",
+            "description": "Unique identifier of the patient to be deleted",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successfully deleted the patient record"
+          },
+          "404": {
+            "description": "Patient not found"
+          },
+          "500": {
+            "description": "Internal server error"
+          }
+        }
+      }
+    },
+    "/v1/message": {
+      "post": {
+        "tags": [
+          "message-controller"
+        ],
+        "summary": "Upload FHIR bundles",
+        "description": "Ingest a FHIR bundle into the system. The bundle must follow FHIR standards.",
+        "operationId": "uploadHl7Message",
+        "requestBody": {
+          "description": "FHIR bundle to be ingested.",
+          "content": {
+            "text/plain": {
+              "schema": {
+                "type": "string"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "FHIR bundle uploaded successfully",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad request due to invalid input",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/stats/summary": {
+      "get": {
+        "tags": [
+          "stats-controller"
+        ],
+        "summary": "Get summary statistics",
+        "description": "Retrieve a summary of statistics about the patients, including total count, average age, and gender distribution.",
+        "operationId": "getStatsSummary",
+        "responses": {
+          "200": {
+            "description": "Successful response with summary statistics",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/StatsSummaryDto"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/StatsSummaryDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/patients": {
+      "get": {
+        "tags": [
+          "patients-controller"
+        ],
+        "summary": "List patients",
+        "description": "Retrieve a paginated list of patients with optional age and gender filters.",
+        "operationId": "listPatients",
+        "parameters": [
+          {
+            "name": "page",
+            "in": "query",
+            "description": "Page number for pagination",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "default": 1
+            },
+            "example": 1
+          },
+          {
+            "name": "pageSize",
+            "in": "query",
+            "description": "Number of patients per page",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "default": 10
+            },
+            "example": 10
+          },
+          {
+            "name": "ageMin",
+            "in": "query",
+            "description": "Minimum patient age filter",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            },
+            "example": 18
+          },
+          {
+            "name": "gender",
+            "in": "query",
+            "description": "Gender filter (e.g., male or female)",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "example": "female"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response with a paginated list of patients",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/PatientsResponseDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid query parameters",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/PatientsResponseDto"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/PatientsResponseDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "PatientDto": {
+        "type": "object",
+        "description": "Patient details",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Unique identifier of the patient",
+            "example": 1
+          },
+          "firstName": {
+            "type": "string",
+            "description": "First name of the patient",
+            "example": "John"
+          },
+          "lastName": {
+            "type": "string",
+            "description": "Last name of the patient",
+            "example": "Doe"
+          },
+          "age": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Age of the patient",
+            "example": 25
+          },
+          "gender": {
+            "type": "string",
+            "description": "Gender of the patient (e.g., male or female)",
+            "example": "male"
+          }
+        }
+      },
+      "StatsSummaryDto": {
+        "type": "object",
+        "description": "Summary of statistics about the patients",
+        "properties": {
+          "totalCount": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Total number of patients",
+            "example": 100
+          },
+          "averageAge": {
+            "type": "number",
+            "format": "double",
+            "description": "Average age of the patients",
+            "example": 30.5
+          },
+          "genderDistribution": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "integer",
+              "format": "int64"
+            },
+            "description": "Distribution of patients by gender",
+            "example": {
+              "male": 50,
+              "female": 50
+            }
+          }
+        }
+      },
+      "PatientsResponseDto": {
+        "type": "object",
+        "description": "Paginated response for the list of patients",
+        "properties": {
+          "patients": {
+            "type": "array",
+            "items": {
+              "description": "Array of patients"
+            }
+          },
+          "totalCount": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Total number of patients available",
+            "example": 100
+          },
+          "page": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Current page number",
+            "example": 1
+          },
+          "pageSize": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Number of patients per page",
+            "example": 10
+          }
+        }
+      }
+    }
+  }
+}
