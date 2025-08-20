@@ -102,3 +102,19 @@ openApi {
 tasks.named('build') {
     dependsOn tasks.named('generateOpenApiDocs')
 }
+
+// Task to copy the generated OpenAPI spec to the project's src/docs directory
+tasks.register('copyOpenAPISpec', Copy) {
+    // Define source and destination
+    from("$buildDir/docs/medSynthOpenApi.json") // Path to the generated OpenAPI file
+    into("$projectDir/src/docs")               // Desired destination directory
+
+    // Ensure the task runs only after the OpenAPI spec is generated
+    dependsOn tasks.named('generateOpenApiDocs')
+}
+
+// Ensure the copyOpenAPISpec task runs after the build process
+tasks.named('build') {
+    finalizedBy('copyOpenAPISpec')
+}
+
