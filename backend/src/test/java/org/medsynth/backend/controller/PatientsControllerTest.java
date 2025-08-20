@@ -131,10 +131,10 @@ public class PatientsControllerTest {
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(patientRequestJson))
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$.firstName", is(updatedPatient.getFirstName())))
-                .andExpect(jsonPath("$.lastName", is(updatedPatient.getLastName())))
-                .andExpect(jsonPath("$.age", is(updatedPatient.getAge())))
-                .andExpect(jsonPath("$.gender", is(updatedPatient.getGender())));
+                .andExpect(jsonPath("$.firstName", is(updatedPatient.firstName())))
+                .andExpect(jsonPath("$.lastName", is(updatedPatient.lastName())))
+                .andExpect(jsonPath("$.age", is(updatedPatient.age())))
+                .andExpect(jsonPath("$.gender", is(updatedPatient.gender())));
     }
 
     @Test

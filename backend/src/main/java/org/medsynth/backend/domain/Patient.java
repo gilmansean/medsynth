@@ -28,11 +28,11 @@ public class Patient extends DataObject {
             throw new IllegalArgumentException("PatientDto cannot be null");
         }
         return new Patient(
-                dto.getId(),
-                dto.getFirstName(),
-                dto.getLastName(),
-                dto.getAge(),
-                dto.getGender()
+                dto.id(),
+                dto.firstName(),
+                dto.lastName(),
+                dto.age(),
+                dto.gender()
         );
     }
 

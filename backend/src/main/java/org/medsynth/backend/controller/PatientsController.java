@@ -171,8 +171,8 @@ public class PatientsController {
         if (patientId == null
                 || patientId.isBlank()
                 || patientDto == null
-                || patientDto.getId() == null
-                || !patientDto.getId().equals(patientId)) {
+                || patientDto.id() == null
+                || !patientDto.id().equals(patientId)) {
             return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(null);
         }
 
