@@ -1,5 +1,6 @@
 package org.medsynth.backend.processor.plan;
 
+import lombok.extern.slf4j.Slf4j;
 import org.hl7.fhir.r4.model.Bundle;
 import org.hl7.fhir.r4.model.Coding;
 import org.hl7.fhir.r4.model.MessageHeader;
@@ -37,6 +38,7 @@ import java.util.List;
  * - Returns a resolved BundleIntent encapsulating the bundle's metadata and purpose.
  */
 @Service
+@Slf4j
 public class BundlePlanner {
 
     /**
@@ -53,6 +55,7 @@ public class BundlePlanner {
      * individual entries in the bundle.
      */
     public IngestionPlan plan(Bundle bundle) {
+        log.debug("Planning ingestion plan for bundle {}", bundle.getIdElement().getIdPart());
         BundleIntent bundleIntent = resolveBundleIntent(bundle);
         List<EntryIntent<?>> entryIntents = switch (bundle.getType()) {
             case TRANSACTION, BATCH -> EntryIntentBuilder.fromTransactionOrBatch(bundle);
@@ -78,6 +81,7 @@ public class BundlePlanner {
         // Message event (if MESSAGE)
         Coding event = null;
         if (type == Bundle.BundleType.MESSAGE) {
+            log.debug("Extracting event details from MessageHeader resource");
             MessageHeader messageHeader = bundle.getEntry().stream()
                     .map(Bundle.BundleEntryComponent::getResource)
                     .filter(resource -> resource instanceof MessageHeader)
@@ -100,6 +104,7 @@ public class BundlePlanner {
 
         boolean hasSignature = bundle.hasSignature();
 
+        log.debug("Bundle intent resolved: type={}, atomic={}, identifier={}, assembledAt={}, event={}",type,atomic,identifier,assembledAt,event);
         return new BundleIntent(type, atomic, identifier, assembledAt, event, profiles, hasSignature);
     }
 

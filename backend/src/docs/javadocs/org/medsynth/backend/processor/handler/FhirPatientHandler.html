@@ -246,7 +246,7 @@ implements <a href="FhirHandler.html" title="interface in org.medsynth.backend.p
 <h3>apply</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="../plan/TransactionEntry.html" title="class in org.medsynth.backend.processor.plan">TransactionEntry</a>&lt;org.hl7.fhir.r4.model.Patient&gt;</span>&nbsp;<span class="element-name">apply</span><wbr><span class="parameters">(<a href="../plan/EntryIntent.html" title="class in org.medsynth.backend.processor.plan">EntryIntent</a>&lt;org.hl7.fhir.r4.model.Patient&gt;&nbsp;intent)</span>
-                                                      throws <span class="exceptions"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Exception.html" title="class or interface in java.lang" class="external-link">Exception</a></span></div>
+                                                      throws <span class="exceptions"><a href="../../exception/FhirHandlerException.html" title="class in org.medsynth.backend.exception">FhirHandlerException</a></span></div>
 <div class="block">Applies the given `EntryIntent <span class="invalid-tag">invalid input: '&lt;'</span>org.hl7.fhir.r4.model.Patient&gt;` and processes it based on the specified action.
  The method handles operations such as creating, updating, deleting, or retrieving a Patient.</div>
 <dl class="notes">
@@ -258,7 +258,7 @@ implements <a href="FhirHandler.html" title="interface in org.medsynth.backend.p
 <dd>a `TransactionEntry<span class="invalid-tag">invalid input: '&lt;'</span>org.hl7.fhir.r4.model.Patient&gt;` object containing details about the transaction, including
  the operation performed, patient data before and after the operation, and the transaction status</dd>
 <dt>Throws:</dt>
-<dd><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Exception.html" title="class or interface in java.lang" class="external-link">Exception</a></code> - if an error occurs during the operation</dd>
+<dd><code><a href="../../exception/FhirHandlerException.html" title="class in org.medsynth.backend.exception">FhirHandlerException</a></code> - if an error occurs during the operation</dd>
 </dl>
 </div>
 </section>
@@ -268,7 +268,7 @@ implements <a href="FhirHandler.html" title="interface in org.medsynth.backend.p
 <h3>rollback</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">rollback</span><wbr><span class="parameters">(<a href="../plan/TransactionEntry.html" title="class in org.medsynth.backend.processor.plan">TransactionEntry</a>&lt;org.hl7.fhir.r4.model.Patient&gt;&nbsp;step)</span>
-              throws <span class="exceptions"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Exception.html" title="class or interface in java.lang" class="external-link">Exception</a></span></div>
+              throws <span class="exceptions"><a href="../../exception/FhirHandlerException.html" title="class in org.medsynth.backend.exception">FhirHandlerException</a></span></div>
 <div class="block">Reverts changes made to a patient record based on the operation type of the given transaction entry.
  This method performs rollback operations for CREATE, UPDATE, DELETE, or NOOP operations.</div>
 <dl class="notes">
@@ -278,7 +278,7 @@ implements <a href="FhirHandler.html" title="interface in org.medsynth.backend.p
 <dd><code>step</code> - The transaction entry containing information about the operation,
              as well as the before and after snapshots of the patient record.</dd>
 <dt>Throws:</dt>
-<dd><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Exception.html" title="class or interface in java.lang" class="external-link">Exception</a></code> - If an error occurs while performing the rollback operation.</dd>
+<dd><code><a href="../../exception/FhirHandlerException.html" title="class in org.medsynth.backend.exception">FhirHandlerException</a></code> - If an error occurs while performing the rollback operation.</dd>
 </dl>
 </div>
 </section>

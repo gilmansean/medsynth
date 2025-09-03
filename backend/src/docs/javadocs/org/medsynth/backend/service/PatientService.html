@@ -224,7 +224,8 @@ loadScripts(document, 'script');</script>
 <section class="detail" id="savePatient(org.medsynth.backend.domain.Patient)">
 <h3>savePatient</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">savePatient</span><wbr><span class="parameters">(<a href="../domain/Patient.html" title="class in org.medsynth.backend.domain">Patient</a>&nbsp;patient)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">savePatient</span><wbr><span class="parameters">(<a href="../domain/Patient.html" title="class in org.medsynth.backend.domain">Patient</a>&nbsp;patient)</span>
+                 throws <span class="exceptions"><a href="../exception/MedSynthException.html" title="class in org.medsynth.backend.exception">MedSynthException</a></span></div>
 <div class="block">Saves a new Patient entity to the data repository.
  This method validates the Patient object to ensure it is not null and that the ID is unique.
  If the Patient object is null or the ID already exists, an exception is thrown.</div>
@@ -233,6 +234,7 @@ loadScripts(document, 'script');</script>
 <dd><code>patient</code> - the Patient entity to be saved. Must not be null, and must have a unique ID.</dd>
 <dt>Throws:</dt>
 <dd><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/IllegalArgumentException.html" title="class or interface in java.lang" class="external-link">IllegalArgumentException</a></code> - if the patient is null, has a null ID, or if the ID already exists in the repository.</dd>
+<dd><code><a href="../exception/MedSynthException.html" title="class in org.medsynth.backend.exception">MedSynthException</a></code></dd>
 </dl>
 </div>
 </section>
@@ -241,7 +243,8 @@ loadScripts(document, 'script');</script>
 <section class="detail" id="updatePatient(org.medsynth.backend.domain.Patient)">
 <h3>updatePatient</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">updatePatient</span><wbr><span class="parameters">(<a href="../domain/Patient.html" title="class in org.medsynth.backend.domain">Patient</a>&nbsp;patient)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">updatePatient</span><wbr><span class="parameters">(<a href="../domain/Patient.html" title="class in org.medsynth.backend.domain">Patient</a>&nbsp;patient)</span>
+                   throws <span class="exceptions"><a href="../exception/MedSynthException.html" title="class in org.medsynth.backend.exception">MedSynthException</a></span></div>
 <div class="block">Updates an existing Patient entity in the data repository.
  This method verifies that the given Patient object is not null and that its ID exists in the repository.
  If the Patient object is null or the ID does not exist, an exception is thrown.</div>
@@ -250,6 +253,7 @@ loadScripts(document, 'script');</script>
 <dd><code>patient</code> - the Patient entity to be updated. Must not be null and must have an existing ID in the repository.</dd>
 <dt>Throws:</dt>
 <dd><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/IllegalArgumentException.html" title="class or interface in java.lang" class="external-link">IllegalArgumentException</a></code> - if the patient is null, has a null ID, or if the ID does not exist in the repository.</dd>
+<dd><code><a href="../exception/MedSynthException.html" title="class in org.medsynth.backend.exception">MedSynthException</a></code></dd>
 </dl>
 </div>
 </section>

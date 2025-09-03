@@ -52,7 +52,7 @@ loadScripts(document, 'script');</script>
 <div class="header">
 <h1>Index</h1>
 </div>
-<a href="#I:A">A</a>&nbsp;<a href="#I:B">B</a>&nbsp;<a href="#I:C">C</a>&nbsp;<a href="#I:D">D</a>&nbsp;<a href="#I:E">E</a>&nbsp;<a href="#I:F">F</a>&nbsp;<a href="#I:G">G</a>&nbsp;<a href="#I:H">H</a>&nbsp;<a href="#I:I">I</a>&nbsp;<a href="#I:L">L</a>&nbsp;<a href="#I:M">M</a>&nbsp;<a href="#I:N">N</a>&nbsp;<a href="#I:O">O</a>&nbsp;<a href="#I:P">P</a>&nbsp;<a href="#I:R">R</a>&nbsp;<a href="#I:S">S</a>&nbsp;<a href="#I:T">T</a>&nbsp;<a href="#I:U">U</a>&nbsp;<a href="#I:V">V</a>&nbsp;<a href="#I:W">W</a>&nbsp;<br><a href="allclasses-index.html">All&nbsp;Classes&nbsp;and&nbsp;Interfaces</a><span class="vertical-separator">|</span><a href="allpackages-index.html">All&nbsp;Packages</a>
+<a href="#I:A">A</a>&nbsp;<a href="#I:B">B</a>&nbsp;<a href="#I:C">C</a>&nbsp;<a href="#I:D">D</a>&nbsp;<a href="#I:E">E</a>&nbsp;<a href="#I:F">F</a>&nbsp;<a href="#I:G">G</a>&nbsp;<a href="#I:H">H</a>&nbsp;<a href="#I:I">I</a>&nbsp;<a href="#I:L">L</a>&nbsp;<a href="#I:M">M</a>&nbsp;<a href="#I:N">N</a>&nbsp;<a href="#I:O">O</a>&nbsp;<a href="#I:P">P</a>&nbsp;<a href="#I:R">R</a>&nbsp;<a href="#I:S">S</a>&nbsp;<a href="#I:T">T</a>&nbsp;<a href="#I:U">U</a>&nbsp;<a href="#I:V">V</a>&nbsp;<a href="#I:W">W</a>&nbsp;<br><a href="allclasses-index.html">All&nbsp;Classes&nbsp;and&nbsp;Interfaces</a><span class="vertical-separator">|</span><a href="allpackages-index.html">All&nbsp;Packages</a><span class="vertical-separator">|</span><a href="serialized-form.html">Serialized&nbsp;Form</a>
 <h2 class="title" id="I:A">A</h2>
 <dl class="index">
 <dt><a href="org/medsynth/backend/processor/plan/EntryIntent.html#action" class="member-name-link">action</a> - Variable in record class org.medsynth.backend.processor.plan.<a href="org/medsynth/backend/processor/plan/EntryIntent.html" title="class in org.medsynth.backend.processor.plan">EntryIntent</a></dt>
@@ -353,6 +353,26 @@ loadScripts(document, 'script');</script>
 <div class="block">Represents the contract for handling FHIR resources and performing operations
  based on defined intents.</div>
 </dd>
+<dt><a href="org/medsynth/backend/exception/FhirHandlerException.html" class="type-name-link" title="class in org.medsynth.backend.exception">FhirHandlerException</a> - Exception Class in <a href="org/medsynth/backend/exception/package-summary.html">org.medsynth.backend.exception</a></dt>
+<dd>
+<div class="block">General exception for errors occurring while handling FHIR resources.</div>
+</dd>
+<dt><a href="org/medsynth/backend/exception/FhirHandlerException.html#%3Cinit%3E()" class="member-name-link">FhirHandlerException()</a> - Constructor for exception class org.medsynth.backend.exception.<a href="org/medsynth/backend/exception/FhirHandlerException.html" title="class in org.medsynth.backend.exception">FhirHandlerException</a></dt>
+<dd>
+<div class="block">Constructs a new <code>FhirHandlerException</code> with <code>null</code> as its detail message.</div>
+</dd>
+<dt><a href="org/medsynth/backend/exception/FhirHandlerException.html#%3Cinit%3E(java.lang.String)" class="member-name-link">FhirHandlerException(String)</a> - Constructor for exception class org.medsynth.backend.exception.<a href="org/medsynth/backend/exception/FhirHandlerException.html" title="class in org.medsynth.backend.exception">FhirHandlerException</a></dt>
+<dd>
+<div class="block">Constructs a new <code>FhirHandlerException</code> with the specified detail message.</div>
+</dd>
+<dt><a href="org/medsynth/backend/exception/FhirHandlerException.html#%3Cinit%3E(java.lang.String,java.lang.Throwable)" class="member-name-link">FhirHandlerException(String, Throwable)</a> - Constructor for exception class org.medsynth.backend.exception.<a href="org/medsynth/backend/exception/FhirHandlerException.html" title="class in org.medsynth.backend.exception">FhirHandlerException</a></dt>
+<dd>
+<div class="block">Constructs a new <code>FhirHandlerException</code> with the specified detail message and cause.</div>
+</dd>
+<dt><a href="org/medsynth/backend/exception/FhirHandlerException.html#%3Cinit%3E(java.lang.Throwable)" class="member-name-link">FhirHandlerException(Throwable)</a> - Constructor for exception class org.medsynth.backend.exception.<a href="org/medsynth/backend/exception/FhirHandlerException.html" title="class in org.medsynth.backend.exception">FhirHandlerException</a></dt>
+<dd>
+<div class="block">Constructs a new <code>FhirHandlerException</code> with the specified cause.</div>
+</dd>
 <dt><a href="org/medsynth/backend/processor/MessageProcessor.html#fhirHandlerRegistry" class="member-name-link">fhirHandlerRegistry</a> - Variable in class org.medsynth.backend.processor.<a href="org/medsynth/backend/processor/MessageProcessor.html" title="class in org.medsynth.backend.processor">MessageProcessor</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="org/medsynth/backend/processor/handler/FhirHandlerRegistry.html" class="type-name-link" title="class in org.medsynth.backend.processor.handler">FhirHandlerRegistry</a> - Class in <a href="org/medsynth/backend/processor/handler/package-summary.html">org.medsynth.backend.processor.handler</a></dt>
@@ -377,6 +397,26 @@ loadScripts(document, 'script');</script>
 </dd>
 <dt><a href="org/medsynth/backend/processor/handler/FhirPatientHandler.html#%3Cinit%3E(org.medsynth.backend.service.PatientService)" class="member-name-link">FhirPatientHandler(PatientService)</a> - Constructor for class org.medsynth.backend.processor.handler.<a href="org/medsynth/backend/processor/handler/FhirPatientHandler.html" title="class in org.medsynth.backend.processor.handler">FhirPatientHandler</a></dt>
 <dd>&nbsp;</dd>
+<dt><a href="org/medsynth/backend/exception/FhirProcessingException.html" class="type-name-link" title="class in org.medsynth.backend.exception">FhirProcessingException</a> - Exception Class in <a href="org/medsynth/backend/exception/package-summary.html">org.medsynth.backend.exception</a></dt>
+<dd>
+<div class="block">Exception thrown when there is an issue processing a FHIR bundle.</div>
+</dd>
+<dt><a href="org/medsynth/backend/exception/FhirProcessingException.html#%3Cinit%3E()" class="member-name-link">FhirProcessingException()</a> - Constructor for exception class org.medsynth.backend.exception.<a href="org/medsynth/backend/exception/FhirProcessingException.html" title="class in org.medsynth.backend.exception">FhirProcessingException</a></dt>
+<dd>
+<div class="block">Constructs a new <code>FhirProcessingException</code> with <code>null</code> as its detail message.</div>
+</dd>
+<dt><a href="org/medsynth/backend/exception/FhirProcessingException.html#%3Cinit%3E(java.lang.String)" class="member-name-link">FhirProcessingException(String)</a> - Constructor for exception class org.medsynth.backend.exception.<a href="org/medsynth/backend/exception/FhirProcessingException.html" title="class in org.medsynth.backend.exception">FhirProcessingException</a></dt>
+<dd>
+<div class="block">Constructs a new <code>FhirProcessingException</code> with the specified message.</div>
+</dd>
+<dt><a href="org/medsynth/backend/exception/FhirProcessingException.html#%3Cinit%3E(java.lang.String,java.lang.Throwable)" class="member-name-link">FhirProcessingException(String, Throwable)</a> - Constructor for exception class org.medsynth.backend.exception.<a href="org/medsynth/backend/exception/FhirProcessingException.html" title="class in org.medsynth.backend.exception">FhirProcessingException</a></dt>
+<dd>
+<div class="block">Constructs a new <code>FhirProcessingException</code> with the specified message and cause.</div>
+</dd>
+<dt><a href="org/medsynth/backend/exception/FhirProcessingException.html#%3Cinit%3E(java.lang.Throwable)" class="member-name-link">FhirProcessingException(Throwable)</a> - Constructor for exception class org.medsynth.backend.exception.<a href="org/medsynth/backend/exception/FhirProcessingException.html" title="class in org.medsynth.backend.exception">FhirProcessingException</a></dt>
+<dd>
+<div class="block">Constructs a new <code>FhirProcessingException</code> with the specified cause.</div>
+</dd>
 <dt><a href="org/medsynth/backend/repository/DataRepository.html#findAll()" class="member-name-link">findAll()</a> - Method in interface org.medsynth.backend.repository.<a href="org/medsynth/backend/repository/DataRepository.html" title="interface in org.medsynth.backend.repository">DataRepository</a></dt>
 <dd>
 <div class="block">Retrieves a list of all available data objects managed by the repository.</div>
@@ -676,6 +716,34 @@ loadScripts(document, 'script');</script>
 <dl class="index">
 <dt><a href="org/medsynth/backend/BackendApplication.html#main(java.lang.String%5B%5D)" class="member-name-link">main(String[])</a> - Static method in class org.medsynth.backend.<a href="org/medsynth/backend/BackendApplication.html" title="class in org.medsynth.backend">BackendApplication</a></dt>
 <dd>&nbsp;</dd>
+<dt><a href="org/medsynth/backend/exception/MedSynthException.html" class="type-name-link" title="class in org.medsynth.backend.exception">MedSynthException</a> - Exception Class in <a href="org/medsynth/backend/exception/package-summary.html">org.medsynth.backend.exception</a></dt>
+<dd>
+<div class="block">The base exception for all exceptions within the MedSynth application.</div>
+</dd>
+<dt><a href="org/medsynth/backend/exception/MedSynthException.html#%3Cinit%3E()" class="member-name-link">MedSynthException()</a> - Constructor for exception class org.medsynth.backend.exception.<a href="org/medsynth/backend/exception/MedSynthException.html" title="class in org.medsynth.backend.exception">MedSynthException</a></dt>
+<dd>
+<div class="block">Constructs a new <code>MedSynthException</code> with <code>null</code> as its detail message.</div>
+</dd>
+<dt><a href="org/medsynth/backend/exception/MedSynthException.html#%3Cinit%3E(java.lang.String)" class="member-name-link">MedSynthException(String)</a> - Constructor for exception class org.medsynth.backend.exception.<a href="org/medsynth/backend/exception/MedSynthException.html" title="class in org.medsynth.backend.exception">MedSynthException</a></dt>
+<dd>
+<div class="block">Constructs a new <code>MedSynthException</code> with the specified detail message.</div>
+</dd>
+<dt><a href="org/medsynth/backend/exception/MedSynthException.html#%3Cinit%3E(java.lang.String,java.lang.Throwable)" class="member-name-link">MedSynthException(String, Throwable)</a> - Constructor for exception class org.medsynth.backend.exception.<a href="org/medsynth/backend/exception/MedSynthException.html" title="class in org.medsynth.backend.exception">MedSynthException</a></dt>
+<dd>
+<div class="block">Constructs a new <code>MedSynthException</code> with the specified detail message 
+ and cause.</div>
+</dd>
+<dt><a href="org/medsynth/backend/exception/MedSynthException.html#%3Cinit%3E(java.lang.String,java.lang.Throwable,boolean,boolean)" class="member-name-link">MedSynthException(String, Throwable, boolean, boolean)</a> - Constructor for exception class org.medsynth.backend.exception.<a href="org/medsynth/backend/exception/MedSynthException.html" title="class in org.medsynth.backend.exception">MedSynthException</a></dt>
+<dd>
+<div class="block">Constructs a new <code>MedSynthException</code> with the specified detail message, 
+ cause, suppression enabled or disabled, and writable stack trace enabled or disabled.</div>
+</dd>
+<dt><a href="org/medsynth/backend/exception/MedSynthException.html#%3Cinit%3E(java.lang.Throwable)" class="member-name-link">MedSynthException(Throwable)</a> - Constructor for exception class org.medsynth.backend.exception.<a href="org/medsynth/backend/exception/MedSynthException.html" title="class in org.medsynth.backend.exception">MedSynthException</a></dt>
+<dd>
+<div class="block">Constructs a new <code>MedSynthException</code> with the specified cause and a detail
+ message of <code>(cause == null ? null : cause.toString())</code>, which typically contains 
+ the class and detail message of <code>cause</code>.</div>
+</dd>
 <dt><a href="org/medsynth/backend/controller/MessageController.html" class="type-name-link" title="class in org.medsynth.backend.controller">MessageController</a> - Class in <a href="org/medsynth/backend/controller/package-summary.html">org.medsynth.backend.controller</a></dt>
 <dd>
 <div class="block">Rest controller for handling message ingestion endpoints.</div>
@@ -777,6 +845,8 @@ loadScripts(document, 'script');</script>
 <dt><a href="org/medsynth/backend/domain/package-summary.html">org.medsynth.backend.domain</a> - package org.medsynth.backend.domain</dt>
 <dd>&nbsp;</dd>
 <dt><a href="org/medsynth/backend/dto/package-summary.html">org.medsynth.backend.dto</a> - package org.medsynth.backend.dto</dt>
+<dd>&nbsp;</dd>
+<dt><a href="org/medsynth/backend/exception/package-summary.html">org.medsynth.backend.exception</a> - package org.medsynth.backend.exception</dt>
 <dd>&nbsp;</dd>
 <dt><a href="org/medsynth/backend/processor/package-summary.html">org.medsynth.backend.processor</a> - package org.medsynth.backend.processor</dt>
 <dd>&nbsp;</dd>
@@ -917,6 +987,26 @@ loadScripts(document, 'script');</script>
 <dd>&nbsp;</dd>
 <dt><a href="org/medsynth/backend/processor/plan/TransactionContext.html#rememberFullUrl(java.lang.String,java.lang.String)" class="member-name-link">rememberFullUrl(String, String)</a> - Method in class org.medsynth.backend.processor.plan.<a href="org/medsynth/backend/processor/plan/TransactionContext.html" title="class in org.medsynth.backend.processor.plan">TransactionContext</a></dt>
 <dd>&nbsp;</dd>
+<dt><a href="org/medsynth/backend/exception/RepositoryException.html" class="type-name-link" title="class in org.medsynth.backend.exception">RepositoryException</a> - Exception Class in <a href="org/medsynth/backend/exception/package-summary.html">org.medsynth.backend.exception</a></dt>
+<dd>
+<div class="block">General exception for errors occurring in the repository or persistence layer.</div>
+</dd>
+<dt><a href="org/medsynth/backend/exception/RepositoryException.html#%3Cinit%3E()" class="member-name-link">RepositoryException()</a> - Constructor for exception class org.medsynth.backend.exception.<a href="org/medsynth/backend/exception/RepositoryException.html" title="class in org.medsynth.backend.exception">RepositoryException</a></dt>
+<dd>
+<div class="block">Constructs a new <code>RepositoryException</code> with <code>null</code> as its detail message.</div>
+</dd>
+<dt><a href="org/medsynth/backend/exception/RepositoryException.html#%3Cinit%3E(java.lang.String)" class="member-name-link">RepositoryException(String)</a> - Constructor for exception class org.medsynth.backend.exception.<a href="org/medsynth/backend/exception/RepositoryException.html" title="class in org.medsynth.backend.exception">RepositoryException</a></dt>
+<dd>
+<div class="block">Constructs a new <code>RepositoryException</code> with the specified detail message.</div>
+</dd>
+<dt><a href="org/medsynth/backend/exception/RepositoryException.html#%3Cinit%3E(java.lang.String,java.lang.Throwable)" class="member-name-link">RepositoryException(String, Throwable)</a> - Constructor for exception class org.medsynth.backend.exception.<a href="org/medsynth/backend/exception/RepositoryException.html" title="class in org.medsynth.backend.exception">RepositoryException</a></dt>
+<dd>
+<div class="block">Constructs a new <code>RepositoryException</code> with the specified detail message and cause.</div>
+</dd>
+<dt><a href="org/medsynth/backend/exception/RepositoryException.html#%3Cinit%3E(java.lang.Throwable)" class="member-name-link">RepositoryException(Throwable)</a> - Constructor for exception class org.medsynth.backend.exception.<a href="org/medsynth/backend/exception/RepositoryException.html" title="class in org.medsynth.backend.exception">RepositoryException</a></dt>
+<dd>
+<div class="block">Constructs a new <code>RepositoryException</code> with the specified cause.</div>
+</dd>
 <dt><a href="org/medsynth/backend/repository/RepositoryProvider.html" class="type-name-link" title="interface in org.medsynth.backend.repository">RepositoryProvider</a> - Interface in <a href="org/medsynth/backend/repository/package-summary.html">org.medsynth.backend.repository</a></dt>
 <dd>
 <div class="block">Defines a provider interface for accessing repository instances for specific types of <a href="org/medsynth/backend/repository/DataObject.html" title="class in org.medsynth.backend.repository"><code>DataObject</code></a>.</div>
@@ -1230,7 +1320,7 @@ the order they are declared.</div>
 <dt><a href="org/medsynth/backend/servlet/http/WebMvcConfig.html#%3Cinit%3E(org.medsynth.backend.servlet.http.RequestBodyCachingInterceptor)" class="member-name-link">WebMvcConfig(RequestBodyCachingInterceptor)</a> - Constructor for class org.medsynth.backend.servlet.http.<a href="org/medsynth/backend/servlet/http/WebMvcConfig.html" title="class in org.medsynth.backend.servlet.http">WebMvcConfig</a></dt>
 <dd>&nbsp;</dd>
 </dl>
-<a href="#I:A">A</a>&nbsp;<a href="#I:B">B</a>&nbsp;<a href="#I:C">C</a>&nbsp;<a href="#I:D">D</a>&nbsp;<a href="#I:E">E</a>&nbsp;<a href="#I:F">F</a>&nbsp;<a href="#I:G">G</a>&nbsp;<a href="#I:H">H</a>&nbsp;<a href="#I:I">I</a>&nbsp;<a href="#I:L">L</a>&nbsp;<a href="#I:M">M</a>&nbsp;<a href="#I:N">N</a>&nbsp;<a href="#I:O">O</a>&nbsp;<a href="#I:P">P</a>&nbsp;<a href="#I:R">R</a>&nbsp;<a href="#I:S">S</a>&nbsp;<a href="#I:T">T</a>&nbsp;<a href="#I:U">U</a>&nbsp;<a href="#I:V">V</a>&nbsp;<a href="#I:W">W</a>&nbsp;<br><a href="allclasses-index.html">All&nbsp;Classes&nbsp;and&nbsp;Interfaces</a><span class="vertical-separator">|</span><a href="allpackages-index.html">All&nbsp;Packages</a></main>
+<a href="#I:A">A</a>&nbsp;<a href="#I:B">B</a>&nbsp;<a href="#I:C">C</a>&nbsp;<a href="#I:D">D</a>&nbsp;<a href="#I:E">E</a>&nbsp;<a href="#I:F">F</a>&nbsp;<a href="#I:G">G</a>&nbsp;<a href="#I:H">H</a>&nbsp;<a href="#I:I">I</a>&nbsp;<a href="#I:L">L</a>&nbsp;<a href="#I:M">M</a>&nbsp;<a href="#I:N">N</a>&nbsp;<a href="#I:O">O</a>&nbsp;<a href="#I:P">P</a>&nbsp;<a href="#I:R">R</a>&nbsp;<a href="#I:S">S</a>&nbsp;<a href="#I:T">T</a>&nbsp;<a href="#I:U">U</a>&nbsp;<a href="#I:V">V</a>&nbsp;<a href="#I:W">W</a>&nbsp;<br><a href="allclasses-index.html">All&nbsp;Classes&nbsp;and&nbsp;Interfaces</a><span class="vertical-separator">|</span><a href="allpackages-index.html">All&nbsp;Packages</a><span class="vertical-separator">|</span><a href="serialized-form.html">Serialized&nbsp;Form</a></main>
 </div>
 </body>
 </html>

@@ -2,6 +2,7 @@ package org.medsynth.backend.processor.handler;
 
 import lombok.extern.slf4j.Slf4j;
 import org.hl7.fhir.r4.model.Resource;
+import org.medsynth.backend.exception.FhirProcessingException;
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
 import org.springframework.stereotype.Component;
 
@@ -79,7 +80,7 @@ public class FhirHandlerRegistry {
      * @throws IllegalArgumentException if no handler is found for the resource type and the policy is set to fail.
      */
     @SuppressWarnings("unchecked")
-    public <T extends Resource> FhirHandler<T> getHandler(Class<T> type) {
+    public <T extends Resource> FhirHandler<T> getHandler(Class<T> type) throws FhirProcessingException {
         FhirHandler<?> fhirHandler = byClass.get(type);
         if (fhirHandler != null) {
             return (FhirHandler<T>) fhirHandler;
@@ -92,7 +93,7 @@ public class FhirHandlerRegistry {
             }
         }
         return switch (policy) {
-            case FAIL -> throw new IllegalArgumentException("No handler for " + type.getName());
+            case FAIL -> throw new FhirProcessingException("No handler for " + type.getName());
             case DROP, WARN_DROP -> (FhirHandler<T>) noop;
         };
     }

@@ -5,6 +5,8 @@ import io.github.linuxforhealth.hl7.HL7ToFHIRConverter;
 import lombok.extern.slf4j.Slf4j;
 import org.hl7.fhir.r4.model.Bundle;
 import org.hl7.fhir.r4.model.Resource;
+import org.medsynth.backend.exception.FhirProcessingException;
+import org.medsynth.backend.exception.MedSynthException;
 import org.medsynth.backend.processor.handler.FhirHandler;
 import org.medsynth.backend.processor.handler.FhirHandlerRegistry;
 import org.medsynth.backend.processor.plan.BundlePlanner;
@@ -51,9 +53,9 @@ public class MessageProcessor {
      * Processes an HL7 message by converting it to a FHIR Bundle and further processing the Bundle.
      *
      * @param hl7Message the HL7 message to be transformed into a FHIR Bundle and processed
-     * @throws Exception if an error occurs during HL7 to FHIR conversion or processing the FHIR Bundle
+     * @throws MedSynthException if an error occurs during HL7 to FHIR conversion or processing the FHIR Bundle
      */
-    public void process(String hl7Message) throws Exception {
+    public void process(String hl7Message) throws MedSynthException {
         HL7ToFHIRConverter converter = new HL7ToFHIRConverter();
         String fhirJson = converter.convert(hl7Message);
         FhirContext fhirContext = FhirContext.forR4();
@@ -66,9 +68,9 @@ public class MessageProcessor {
      * whether to process it atomically or non-transactionally.
      *
      * @param bundle the bundle to be processed
-     * @throws Exception if an error occurs during bundle processing
+     * @throws MedSynthException if an error occurs during bundle processing
      */
-    public void process(Bundle bundle) throws Exception {
+    public void process(Bundle bundle) throws MedSynthException {
         IngestionPlan plan = bundlePlanner.plan(bundle);
         if (plan.bundle().atomic()) {
             processAtomicBundle(plan);
@@ -83,7 +85,7 @@ public class MessageProcessor {
      * If an error occurs, all applied steps are rolled back in reverse order.
      */
     @SuppressWarnings({"unchecked", "rawtypes"})
-    private void processAtomicBundle(IngestionPlan plan) throws Exception {
+    private void processAtomicBundle(IngestionPlan plan) throws FhirProcessingException {
         TransactionContext transactionContext = new TransactionContext(plan.bundle().identifier());
 
         try {
@@ -122,7 +124,7 @@ public class MessageProcessor {
      * occurs during processing, it logs the error and continues with the remaining entries.
      */
     @SuppressWarnings({"unchecked", "rawtypes"})
-    private void processNonTransactionalBundle(IngestionPlan plan) {
+    private void processNonTransactionalBundle(IngestionPlan plan) throws FhirProcessingException {
         plan.entries().sort((intent, entryIntent) -> priority(intent.resourceHint()) - priority(entryIntent.resourceHint()));
         for (EntryIntent<? extends Resource> intent : plan.entries()) {
             if (intent.isNotExecutable()) {

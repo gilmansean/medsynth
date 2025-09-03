@@ -2,6 +2,7 @@ org.medsynth.backend
 org.medsynth.backend.controller
 org.medsynth.backend.domain
 org.medsynth.backend.dto
+org.medsynth.backend.exception
 org.medsynth.backend.processor
 org.medsynth.backend.processor.handler
 org.medsynth.backend.processor.plan

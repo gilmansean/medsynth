@@ -1,6 +1,8 @@
 package org.medsynth.backend.processor.handler;
 
 import org.hl7.fhir.r4.model.Resource;
+import org.medsynth.backend.exception.FhirHandlerException;
+import org.medsynth.backend.exception.FhirProcessingException;
 import org.medsynth.backend.processor.plan.Action;
 import org.medsynth.backend.processor.plan.EntryIntent;
 import org.medsynth.backend.processor.plan.TransactionEntry;
@@ -25,9 +27,9 @@ public interface FhirHandler<T extends Resource> {
      *               the resource, operation type, and additional contextual details.
      * @return A {@code TransactionEntry} that provides information about the
      * operation performed, its outcome, and how to reverse it if needed.
-     * @throws Exception If an error occurs while processing the intent.
+     * @throws FhirHandlerException If an error occurs while processing the intent.
      */
-    TransactionEntry<T> apply(EntryIntent<T> intent) throws Exception;
+    TransactionEntry<T> apply(EntryIntent<T> intent) throws FhirHandlerException;
 
     /**
      * Reverts the effects of the specified transaction step, ensuring that the operation
@@ -38,9 +40,9 @@ public interface FhirHandler<T extends Resource> {
      * @param step The {@code TransactionEntry} instance representing the operation to
      *             be rolled back. It contains details about the operation type, resource
      *             state before and after the operation, and other contextual information.
-     * @throws Exception If an error occurs during the rollback process.
+     * @throws FhirProcessingException If an error occurs during the rollback process.
      */
-    void rollback(TransactionEntry<T> step) throws Exception;
+    void rollback(TransactionEntry<T> step) throws FhirProcessingException;
 
     /**
      * Determines whether the given class type is supported by this handler.

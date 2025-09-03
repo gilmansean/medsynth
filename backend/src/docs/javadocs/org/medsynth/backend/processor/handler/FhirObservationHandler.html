@@ -227,7 +227,7 @@ implements <a href="FhirHandler.html" title="interface in org.medsynth.backend.p
 <h3>apply</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="../plan/TransactionEntry.html" title="class in org.medsynth.backend.processor.plan">TransactionEntry</a>&lt;org.hl7.fhir.r4.model.Observation&gt;</span>&nbsp;<span class="element-name">apply</span><wbr><span class="parameters">(<a href="../plan/EntryIntent.html" title="class in org.medsynth.backend.processor.plan">EntryIntent</a>&lt;org.hl7.fhir.r4.model.Observation&gt;&nbsp;intent)</span>
-                                                          throws <span class="exceptions"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Exception.html" title="class or interface in java.lang" class="external-link">Exception</a></span></div>
+                                                          throws <span class="exceptions"><a href="../../exception/FhirHandlerException.html" title="class in org.medsynth.backend.exception">FhirHandlerException</a></span></div>
 <div class="block">Processes an <a href="../plan/EntryIntent.html" title="class in org.medsynth.backend.processor.plan"><code>EntryIntent</code></a> for FHIR <code>Observation</code> resources by performing the
  appropriate action (CREATE, UPDATE, DELETE, or RETRIEVE) on the domain Observation entity.
  Converts the Observation resource to the internal domain representation, applies the action,
@@ -243,7 +243,7 @@ implements <a href="FhirHandler.html" title="interface in org.medsynth.backend.p
 <dd>a <a href="../plan/TransactionEntry.html" title="class in org.medsynth.backend.processor.plan"><code>TransactionEntry</code></a> summarizing the operation performed on the Observation resource,
  including the operation type, initial state, resulting state, and the overall transaction status.</dd>
 <dt>Throws:</dt>
-<dd><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Exception.html" title="class or interface in java.lang" class="external-link">Exception</a></code> - if any error occurs during processing, such as database access issues
+<dd><code><a href="../../exception/FhirHandlerException.html" title="class in org.medsynth.backend.exception">FhirHandlerException</a></code> - if any error occurs during processing, such as database access issues
                    or invalid data in the provided resource.</dd>
 </dl>
 </div>
@@ -254,7 +254,7 @@ implements <a href="FhirHandler.html" title="interface in org.medsynth.backend.p
 <h3>rollback</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">rollback</span><wbr><span class="parameters">(<a href="../plan/TransactionEntry.html" title="class in org.medsynth.backend.processor.plan">TransactionEntry</a>&lt;org.hl7.fhir.r4.model.Observation&gt;&nbsp;step)</span>
-              throws <span class="exceptions"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Exception.html" title="class or interface in java.lang" class="external-link">Exception</a></span></div>
+              throws <span class="exceptions"><a href="../../exception/FhirHandlerException.html" title="class in org.medsynth.backend.exception">FhirHandlerException</a></span></div>
 <div class="block">Reverts the operation represented by the given transaction step.
  This method handles rollback actions for CREATE, UPDATE, DELETE,
  and NOOP operations on an observation entity.</div>
@@ -266,7 +266,7 @@ implements <a href="FhirHandler.html" title="interface in org.medsynth.backend.p
              the operation to be reverted, including the before
              and after snapshots of the Observation entity.</dd>
 <dt>Throws:</dt>
-<dd><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Exception.html" title="class or interface in java.lang" class="external-link">Exception</a></code> - if an exception occurs during the rollback operation.</dd>
+<dd><code><a href="../../exception/FhirHandlerException.html" title="class in org.medsynth.backend.exception">FhirHandlerException</a></code> - if an exception occurs during the rollback operation.</dd>
 </dl>
 </div>
 </section>

@@ -133,7 +133,7 @@ loadScripts(document, 'script');</script>
  operations (e.g., save, update) for each entry within the bundle.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a><wbr>&lt;<a href="EntryIntent.html" title="class in org.medsynth.backend.processor.plan">EntryIntent</a>&lt;? extends org.hl7.fhir.r4.model.Resource&gt;&gt;</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#fromTransactionOrBatch(org.hl7.fhir.r4.model.Bundle)" class="member-name-link">fromTransactionOrBatch</a><wbr>(org.hl7.fhir.r4.model.Bundle&nbsp;b)</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#fromTransactionOrBatch(org.hl7.fhir.r4.model.Bundle)" class="member-name-link">fromTransactionOrBatch</a><wbr>(org.hl7.fhir.r4.model.Bundle&nbsp;bundle)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
 <div class="block">Processes a given FHIR Bundle and extracts a list of EntryIntent objects representing
  the intended operations (e.g., save, update, delete) for each entry in the bundle.</div>
@@ -181,14 +181,14 @@ loadScripts(document, 'script');</script>
 <section class="detail" id="fromTransactionOrBatch(org.hl7.fhir.r4.model.Bundle)">
 <h3>fromTransactionOrBatch</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="EntryIntent.html" title="class in org.medsynth.backend.processor.plan">EntryIntent</a>&lt;? extends org.hl7.fhir.r4.model.Resource&gt;&gt;</span>&nbsp;<span class="element-name">fromTransactionOrBatch</span><wbr><span class="parameters">(org.hl7.fhir.r4.model.Bundle&nbsp;b)</span></div>
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="EntryIntent.html" title="class in org.medsynth.backend.processor.plan">EntryIntent</a>&lt;? extends org.hl7.fhir.r4.model.Resource&gt;&gt;</span>&nbsp;<span class="element-name">fromTransactionOrBatch</span><wbr><span class="parameters">(org.hl7.fhir.r4.model.Bundle&nbsp;bundle)</span></div>
 <div class="block">Processes a given FHIR Bundle and extracts a list of EntryIntent objects representing
  the intended operations (e.g., save, update, delete) for each entry in the bundle.
  This method interprets the request metadata for each bundle entry to determine the
  desired action and associates it with the corresponding resource and its context.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
-<dd><code>b</code> - the FHIR Bundle containing the entries to be processed. The bundle may represent
+<dd><code>bundle</code> - the FHIR Bundle containing the entries to be processed. The bundle may represent
           a TRANSACTION, BATCH, or other operation types that include entry-level requests.</dd>
 <dt>Returns:</dt>
 <dd>a list of EntryIntent objects encapsulating the action, resource metadata, and

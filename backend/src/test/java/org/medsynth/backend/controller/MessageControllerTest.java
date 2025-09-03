@@ -3,6 +3,7 @@ package org.medsynth.backend.controller;
 import org.hl7.fhir.r4.model.Bundle;
 import org.junit.jupiter.api.Test;
 import org.medsynth.backend.TestUtils;
+import org.medsynth.backend.exception.MedSynthException;
 import org.medsynth.backend.processor.MessageProcessor;
 import org.mockito.Mockito;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -125,8 +126,8 @@ public class MessageControllerTest {
 
     @Test
     void testUploadFhirBundle_ParsingException() throws Exception {
-        // Simulate DataFormatException thrown by the FhirContext parser
-        Mockito.doThrow(new DataFormatException("Parsing error"))
+        // Simulate MedSynthException thrown by the FhirContext parser
+        Mockito.doThrow(new MedSynthException("Parsing error"))
                 .when(messageProcessor).process(Mockito.any(Bundle.class));
 
         mockMvc.perform(post("/v1/message")

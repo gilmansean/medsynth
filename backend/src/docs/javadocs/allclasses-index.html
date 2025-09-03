@@ -53,7 +53,7 @@ loadScripts(document, 'script');</script>
 <h1 title="All Classes and Interfaces" class="title">All Classes and Interfaces</h1>
 </div>
 <div id="all-classes-table">
-<div class="table-tabs" role="tablist" aria-orientation="horizontal"><button id="all-classes-table-tab0" role="tab" aria-selected="true" aria-controls="all-classes-table.tabpanel" tabindex="0" onkeydown="switchTab(event)" onclick="show('all-classes-table', 'all-classes-table', 2)" class="active-table-tab">All Classes and Interfaces</button><button id="all-classes-table-tab1" role="tab" aria-selected="false" aria-controls="all-classes-table.tabpanel" tabindex="-1" onkeydown="switchTab(event)" onclick="show('all-classes-table', 'all-classes-table-tab1', 2)" class="table-tab">Interfaces</button><button id="all-classes-table-tab2" role="tab" aria-selected="false" aria-controls="all-classes-table.tabpanel" tabindex="-1" onkeydown="switchTab(event)" onclick="show('all-classes-table', 'all-classes-table-tab2', 2)" class="table-tab">Classes</button><button id="all-classes-table-tab3" role="tab" aria-selected="false" aria-controls="all-classes-table.tabpanel" tabindex="-1" onkeydown="switchTab(event)" onclick="show('all-classes-table', 'all-classes-table-tab3', 2)" class="table-tab">Enum Classes</button><button id="all-classes-table-tab4" role="tab" aria-selected="false" aria-controls="all-classes-table.tabpanel" tabindex="-1" onkeydown="switchTab(event)" onclick="show('all-classes-table', 'all-classes-table-tab4', 2)" class="table-tab">Record Classes</button></div>
+<div class="table-tabs" role="tablist" aria-orientation="horizontal"><button id="all-classes-table-tab0" role="tab" aria-selected="true" aria-controls="all-classes-table.tabpanel" tabindex="0" onkeydown="switchTab(event)" onclick="show('all-classes-table', 'all-classes-table', 2)" class="active-table-tab">All Classes and Interfaces</button><button id="all-classes-table-tab1" role="tab" aria-selected="false" aria-controls="all-classes-table.tabpanel" tabindex="-1" onkeydown="switchTab(event)" onclick="show('all-classes-table', 'all-classes-table-tab1', 2)" class="table-tab">Interfaces</button><button id="all-classes-table-tab2" role="tab" aria-selected="false" aria-controls="all-classes-table.tabpanel" tabindex="-1" onkeydown="switchTab(event)" onclick="show('all-classes-table', 'all-classes-table-tab2', 2)" class="table-tab">Classes</button><button id="all-classes-table-tab3" role="tab" aria-selected="false" aria-controls="all-classes-table.tabpanel" tabindex="-1" onkeydown="switchTab(event)" onclick="show('all-classes-table', 'all-classes-table-tab3', 2)" class="table-tab">Enum Classes</button><button id="all-classes-table-tab4" role="tab" aria-selected="false" aria-controls="all-classes-table.tabpanel" tabindex="-1" onkeydown="switchTab(event)" onclick="show('all-classes-table', 'all-classes-table-tab4', 2)" class="table-tab">Record Classes</button><button id="all-classes-table-tab5" role="tab" aria-selected="false" aria-controls="all-classes-table.tabpanel" tabindex="-1" onkeydown="switchTab(event)" onclick="show('all-classes-table', 'all-classes-table-tab5', 2)" class="table-tab">Exception Classes</button></div>
 <div id="all-classes-table.tabpanel" role="tabpanel" aria-labelledby="all-classes-table-tab0">
 <div class="summary-table two-column-summary">
 <div class="table-header col-first">Class</div>
@@ -105,18 +105,26 @@ loadScripts(document, 'script');</script>
 <div class="block">Represents the contract for handling FHIR resources and performing operations
  based on defined intents.</div>
 </div>
-<div class="col-first odd-row-color all-classes-table all-classes-table-tab2"><a href="org/medsynth/backend/processor/handler/FhirHandlerRegistry.html" title="class in org.medsynth.backend.processor.handler">FhirHandlerRegistry</a></div>
-<div class="col-last odd-row-color all-classes-table all-classes-table-tab2">
+<div class="col-first odd-row-color all-classes-table all-classes-table-tab5"><a href="org/medsynth/backend/exception/FhirHandlerException.html" title="class in org.medsynth.backend.exception">FhirHandlerException</a></div>
+<div class="col-last odd-row-color all-classes-table all-classes-table-tab5">
+<div class="block">General exception for errors occurring while handling FHIR resources.</div>
+</div>
+<div class="col-first even-row-color all-classes-table all-classes-table-tab2"><a href="org/medsynth/backend/processor/handler/FhirHandlerRegistry.html" title="class in org.medsynth.backend.processor.handler">FhirHandlerRegistry</a></div>
+<div class="col-last even-row-color all-classes-table all-classes-table-tab2">
 <div class="block">This class functions as a registry and central dispatcher for FHIR resource handlers.</div>
 </div>
-<div class="col-first even-row-color all-classes-table all-classes-table-tab2"><a href="org/medsynth/backend/processor/handler/FhirObservationHandler.html" title="class in org.medsynth.backend.processor.handler">FhirObservationHandler</a></div>
-<div class="col-last even-row-color all-classes-table all-classes-table-tab2">
+<div class="col-first odd-row-color all-classes-table all-classes-table-tab2"><a href="org/medsynth/backend/processor/handler/FhirObservationHandler.html" title="class in org.medsynth.backend.processor.handler">FhirObservationHandler</a></div>
+<div class="col-last odd-row-color all-classes-table all-classes-table-tab2">
 <div class="block">Handles FHIR Observation processing including create, update, delete, and retrieve operations.</div>
 </div>
-<div class="col-first odd-row-color all-classes-table all-classes-table-tab2"><a href="org/medsynth/backend/processor/handler/FhirPatientHandler.html" title="class in org.medsynth.backend.processor.handler">FhirPatientHandler</a></div>
-<div class="col-last odd-row-color all-classes-table all-classes-table-tab2">
+<div class="col-first even-row-color all-classes-table all-classes-table-tab2"><a href="org/medsynth/backend/processor/handler/FhirPatientHandler.html" title="class in org.medsynth.backend.processor.handler">FhirPatientHandler</a></div>
+<div class="col-last even-row-color all-classes-table all-classes-table-tab2">
 <div class="block">The FhirPatientHandler class implements the FhirHandler interface
  for handling FHIR Patient resources.</div>
+</div>
+<div class="col-first odd-row-color all-classes-table all-classes-table-tab5"><a href="org/medsynth/backend/exception/FhirProcessingException.html" title="class in org.medsynth.backend.exception">FhirProcessingException</a></div>
+<div class="col-last odd-row-color all-classes-table all-classes-table-tab5">
+<div class="block">Exception thrown when there is an issue processing a FHIR bundle.</div>
 </div>
 <div class="col-first even-row-color all-classes-table all-classes-table-tab2"><a href="org/medsynth/backend/repository/flatfile/FlatFileRepository.html" title="class in org.medsynth.backend.repository.flatfile">FlatFileRepository&lt;T&gt;</a></div>
 <div class="col-last even-row-color all-classes-table all-classes-table-tab2">&nbsp;</div>
@@ -140,54 +148,62 @@ loadScripts(document, 'script');</script>
 <div class="col-last even-row-color all-classes-table all-classes-table-tab2">
 <div class="block">Provides an in-memory implementation of the <a href="org/medsynth/backend/repository/RepositoryProvider.html" title="interface in org.medsynth.backend.repository"><code>RepositoryProvider</code></a> interface.</div>
 </div>
-<div class="col-first odd-row-color all-classes-table all-classes-table-tab2"><a href="org/medsynth/backend/controller/MessageController.html" title="class in org.medsynth.backend.controller">MessageController</a></div>
-<div class="col-last odd-row-color all-classes-table all-classes-table-tab2">
+<div class="col-first odd-row-color all-classes-table all-classes-table-tab5"><a href="org/medsynth/backend/exception/MedSynthException.html" title="class in org.medsynth.backend.exception">MedSynthException</a></div>
+<div class="col-last odd-row-color all-classes-table all-classes-table-tab5">
+<div class="block">The base exception for all exceptions within the MedSynth application.</div>
+</div>
+<div class="col-first even-row-color all-classes-table all-classes-table-tab2"><a href="org/medsynth/backend/controller/MessageController.html" title="class in org.medsynth.backend.controller">MessageController</a></div>
+<div class="col-last even-row-color all-classes-table all-classes-table-tab2">
 <div class="block">Rest controller for handling message ingestion endpoints.</div>
 </div>
-<div class="col-first even-row-color all-classes-table all-classes-table-tab2"><a href="org/medsynth/backend/processor/MessageProcessor.html" title="class in org.medsynth.backend.processor">MessageProcessor</a></div>
-<div class="col-last even-row-color all-classes-table all-classes-table-tab2">
+<div class="col-first odd-row-color all-classes-table all-classes-table-tab2"><a href="org/medsynth/backend/processor/MessageProcessor.html" title="class in org.medsynth.backend.processor">MessageProcessor</a></div>
+<div class="col-last odd-row-color all-classes-table all-classes-table-tab2">
 <div class="block">The <code>MessageProcessor</code> class provides methods for processing HL7 messages and FHIR bundles.</div>
 </div>
-<div class="col-first odd-row-color all-classes-table all-classes-table-tab3"><a href="org/medsynth/backend/processor/handler/MissingHandlerPolicy.html" title="enum class in org.medsynth.backend.processor.handler">MissingHandlerPolicy</a></div>
-<div class="col-last odd-row-color all-classes-table all-classes-table-tab3">
+<div class="col-first even-row-color all-classes-table all-classes-table-tab3"><a href="org/medsynth/backend/processor/handler/MissingHandlerPolicy.html" title="enum class in org.medsynth.backend.processor.handler">MissingHandlerPolicy</a></div>
+<div class="col-last even-row-color all-classes-table all-classes-table-tab3">
 <div class="block">Enum representing the policy for handling unknown or unrecognized resource types
  in the processing pipelines.</div>
 </div>
-<div class="col-first even-row-color all-classes-table all-classes-table-tab2"><a href="org/medsynth/backend/repository/mysql/MySqlRepository.html" title="class in org.medsynth.backend.repository.mysql">MySqlRepository&lt;T&gt;</a></div>
-<div class="col-last even-row-color all-classes-table all-classes-table-tab2">&nbsp;</div>
-<div class="col-first odd-row-color all-classes-table all-classes-table-tab2"><a href="org/medsynth/backend/repository/mysql/MySqlRepositoryProvider.html" title="class in org.medsynth.backend.repository.mysql">MySqlRepositoryProvider</a></div>
+<div class="col-first odd-row-color all-classes-table all-classes-table-tab2"><a href="org/medsynth/backend/repository/mysql/MySqlRepository.html" title="class in org.medsynth.backend.repository.mysql">MySqlRepository&lt;T&gt;</a></div>
 <div class="col-last odd-row-color all-classes-table all-classes-table-tab2">&nbsp;</div>
-<div class="col-first even-row-color all-classes-table all-classes-table-tab2"><a href="org/medsynth/backend/processor/handler/NoopHandler.html" title="class in org.medsynth.backend.processor.handler">NoopHandler</a></div>
-<div class="col-last even-row-color all-classes-table all-classes-table-tab2">
+<div class="col-first even-row-color all-classes-table all-classes-table-tab2"><a href="org/medsynth/backend/repository/mysql/MySqlRepositoryProvider.html" title="class in org.medsynth.backend.repository.mysql">MySqlRepositoryProvider</a></div>
+<div class="col-last even-row-color all-classes-table all-classes-table-tab2">&nbsp;</div>
+<div class="col-first odd-row-color all-classes-table all-classes-table-tab2"><a href="org/medsynth/backend/processor/handler/NoopHandler.html" title="class in org.medsynth.backend.processor.handler">NoopHandler</a></div>
+<div class="col-last odd-row-color all-classes-table all-classes-table-tab2">
 <div class="block">A no-operation implementation of the <a href="org/medsynth/backend/processor/handler/FhirHandler.html" title="interface in org.medsynth.backend.processor.handler"><code>FhirHandler</code></a> interface for handling FHIR resources.</div>
 </div>
-<div class="col-first odd-row-color all-classes-table all-classes-table-tab2"><a href="org/medsynth/backend/domain/Observation.html" title="class in org.medsynth.backend.domain">Observation</a></div>
-<div class="col-last odd-row-color all-classes-table all-classes-table-tab2">&nbsp;</div>
-<div class="col-first even-row-color all-classes-table all-classes-table-tab2"><a href="org/medsynth/backend/service/ObservationService.html" title="class in org.medsynth.backend.service">ObservationService</a></div>
-<div class="col-last even-row-color all-classes-table all-classes-table-tab2">
+<div class="col-first even-row-color all-classes-table all-classes-table-tab2"><a href="org/medsynth/backend/domain/Observation.html" title="class in org.medsynth.backend.domain">Observation</a></div>
+<div class="col-last even-row-color all-classes-table all-classes-table-tab2">&nbsp;</div>
+<div class="col-first odd-row-color all-classes-table all-classes-table-tab2"><a href="org/medsynth/backend/service/ObservationService.html" title="class in org.medsynth.backend.service">ObservationService</a></div>
+<div class="col-last odd-row-color all-classes-table all-classes-table-tab2">
 <div class="block">The ObservationService handles operations related to the Observation domain object,
  including saving, updating, retrieving, deleting, and validating observations.</div>
 </div>
-<div class="col-first odd-row-color all-classes-table all-classes-table-tab3"><a href="org/medsynth/backend/processor/plan/Operation.html" title="enum class in org.medsynth.backend.processor.plan">Operation</a></div>
-<div class="col-last odd-row-color all-classes-table all-classes-table-tab3">
+<div class="col-first even-row-color all-classes-table all-classes-table-tab3"><a href="org/medsynth/backend/processor/plan/Operation.html" title="enum class in org.medsynth.backend.processor.plan">Operation</a></div>
+<div class="col-last even-row-color all-classes-table all-classes-table-tab3">
 <div class="block">Represents the type of operation performed by a handler and provides the
  ability to determine the necessary rollback or undo procedure based on the
  executed operation.</div>
 </div>
-<div class="col-first even-row-color all-classes-table all-classes-table-tab2"><a href="org/medsynth/backend/domain/Patient.html" title="class in org.medsynth.backend.domain">Patient</a></div>
-<div class="col-last even-row-color all-classes-table all-classes-table-tab2">&nbsp;</div>
-<div class="col-first odd-row-color all-classes-table all-classes-table-tab4"><a href="org/medsynth/backend/dto/PatientDto.html" title="class in org.medsynth.backend.dto">PatientDto</a></div>
-<div class="col-last odd-row-color all-classes-table all-classes-table-tab4">&nbsp;</div>
-<div class="col-first even-row-color all-classes-table all-classes-table-tab2"><a href="org/medsynth/backend/controller/PatientsController.html" title="class in org.medsynth.backend.controller">PatientsController</a></div>
-<div class="col-last even-row-color all-classes-table all-classes-table-tab2">
+<div class="col-first odd-row-color all-classes-table all-classes-table-tab2"><a href="org/medsynth/backend/domain/Patient.html" title="class in org.medsynth.backend.domain">Patient</a></div>
+<div class="col-last odd-row-color all-classes-table all-classes-table-tab2">&nbsp;</div>
+<div class="col-first even-row-color all-classes-table all-classes-table-tab4"><a href="org/medsynth/backend/dto/PatientDto.html" title="class in org.medsynth.backend.dto">PatientDto</a></div>
+<div class="col-last even-row-color all-classes-table all-classes-table-tab4">&nbsp;</div>
+<div class="col-first odd-row-color all-classes-table all-classes-table-tab2"><a href="org/medsynth/backend/controller/PatientsController.html" title="class in org.medsynth.backend.controller">PatientsController</a></div>
+<div class="col-last odd-row-color all-classes-table all-classes-table-tab2">
 <div class="block">Controller responsible for managing patient-related operations for version 1 of the API.</div>
 </div>
-<div class="col-first odd-row-color all-classes-table all-classes-table-tab2"><a href="org/medsynth/backend/service/PatientService.html" title="class in org.medsynth.backend.service">PatientService</a></div>
-<div class="col-last odd-row-color all-classes-table all-classes-table-tab2">
+<div class="col-first even-row-color all-classes-table all-classes-table-tab2"><a href="org/medsynth/backend/service/PatientService.html" title="class in org.medsynth.backend.service">PatientService</a></div>
+<div class="col-last even-row-color all-classes-table all-classes-table-tab2">
 <div class="block">Service class for managing Patient entities.</div>
 </div>
-<div class="col-first even-row-color all-classes-table all-classes-table-tab4"><a href="org/medsynth/backend/dto/PatientsResponseDto.html" title="class in org.medsynth.backend.dto">PatientsResponseDto</a></div>
-<div class="col-last even-row-color all-classes-table all-classes-table-tab4">&nbsp;</div>
+<div class="col-first odd-row-color all-classes-table all-classes-table-tab4"><a href="org/medsynth/backend/dto/PatientsResponseDto.html" title="class in org.medsynth.backend.dto">PatientsResponseDto</a></div>
+<div class="col-last odd-row-color all-classes-table all-classes-table-tab4">&nbsp;</div>
+<div class="col-first even-row-color all-classes-table all-classes-table-tab5"><a href="org/medsynth/backend/exception/RepositoryException.html" title="class in org.medsynth.backend.exception">RepositoryException</a></div>
+<div class="col-last even-row-color all-classes-table all-classes-table-tab5">
+<div class="block">General exception for errors occurring in the repository or persistence layer.</div>
+</div>
 <div class="col-first odd-row-color all-classes-table all-classes-table-tab1"><a href="org/medsynth/backend/repository/RepositoryProvider.html" title="interface in org.medsynth.backend.repository">RepositoryProvider</a></div>
 <div class="col-last odd-row-color all-classes-table all-classes-table-tab1">
 <div class="block">Defines a provider interface for accessing repository instances for specific types of <a href="org/medsynth/backend/repository/DataObject.html" title="class in org.medsynth.backend.repository"><code>DataObject</code></a>.</div>

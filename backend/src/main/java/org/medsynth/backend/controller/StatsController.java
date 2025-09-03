@@ -4,6 +4,7 @@ import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.media.Content;
 import io.swagger.v3.oas.annotations.media.Schema;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import lombok.extern.slf4j.Slf4j;
 import org.medsynth.backend.domain.Patient;
 import org.medsynth.backend.dto.StatsSummaryDto;
 import org.medsynth.backend.service.PatientService;
@@ -22,6 +23,7 @@ import java.util.stream.Collectors;
  */
 @RestController
 @RequestMapping("/v1/stats")
+@Slf4j
 public class StatsController {
 
     private final PatientService patientService;

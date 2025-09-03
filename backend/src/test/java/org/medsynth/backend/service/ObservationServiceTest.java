@@ -3,6 +3,9 @@ package org.medsynth.backend.service;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.medsynth.backend.domain.Observation;
+import org.medsynth.backend.exception.FhirHandlerException;
+import org.medsynth.backend.exception.FhirProcessingException;
+import org.medsynth.backend.exception.MedSynthException;
 import org.medsynth.backend.repository.DataRepository;
 import org.medsynth.backend.repository.RepositoryProvider;
 import org.medsynth.backend.repository.inmemory.InMemoryRepositoryProvider;
@@ -22,7 +25,7 @@ public class ObservationServiceTest {
     private final ObservationService observationService = new ObservationService(repositoryProvider);
 
     @Test
-    void testSaveObservation_validSave() {
+    void testSaveObservation_validSave() throws MedSynthException {
         Observation observation = createValidObservation();
 
         observationService.saveObservation(observation);
@@ -40,19 +43,19 @@ public class ObservationServiceTest {
     }
 
     @Test
-    void testSaveObservation_duplicateId() {
+    void testSaveObservation_duplicateId() throws MedSynthException {
         Observation observation = createValidObservation();
 
         observationService.saveObservation(observation);
 
-        IllegalArgumentException exception = assertThrows(IllegalArgumentException.class, () ->
+        MedSynthException exception = assertThrows(MedSynthException.class, () ->
                 observationService.saveObservation(observation));
 
         assertEquals("Observation with ID " + observation.getId() + " already exists.", exception.getMessage());
     }
 
     @Test
-    void testUpdateObservation_validUpdate() {
+    void testUpdateObservation_validUpdate() throws MedSynthException {
         Observation observation = createValidObservation();
 
         observationService.saveObservation(observation);
@@ -68,14 +71,14 @@ public class ObservationServiceTest {
     void testUpdateObservation_notFound() {
         Observation observation = createValidObservation();
 
-        IllegalArgumentException exception = assertThrows(IllegalArgumentException.class, () ->
+        MedSynthException exception = assertThrows(MedSynthException.class, () ->
                 observationService.updateObservation(observation));
 
         assertEquals("Observation with ID " + observation.getId() + " not found.", exception.getMessage());
     }
 
     @Test
-    void testFindObservationById_validId() {
+    void testFindObservationById_validId() throws MedSynthException {
         Observation observation = createValidObservation();
 
         observationService.saveObservation(observation);
@@ -95,7 +98,7 @@ public class ObservationServiceTest {
     }
 
     @Test
-    void testDeleteObservation_validDelete() {
+    void testDeleteObservation_validDelete() throws MedSynthException {
         Observation observation = createValidObservation();
 
         observationService.saveObservation(observation);
@@ -112,14 +115,14 @@ public class ObservationServiceTest {
     @Test
     void testDeleteObservation_notFound() {
 
-        IllegalArgumentException exception = assertThrows(IllegalArgumentException.class, () ->
+        MedSynthException exception = assertThrows(MedSynthException.class, () ->
                 observationService.deleteObservation("1"));
 
         assertEquals("Observation with ID 1 not found.", exception.getMessage());
     }
 
     @Test
-    void testGetAllObservations() {
+    void testGetAllObservations() throws MedSynthException {
         Observation observation1 = createValidObservation();
         Observation observation2 = createValidObservation();
 
@@ -136,7 +139,7 @@ public class ObservationServiceTest {
     @Test
     void testSaveObservation_withNullObservation() {
         // Act and Assert
-        assertThrows(IllegalArgumentException.class, () -> observationService.saveObservation(null),
+        assertThrows(MedSynthException.class, () -> observationService.saveObservation(null),
                 "Expected IllegalArgumentException for null Observation");
     }
 
@@ -147,7 +150,7 @@ public class ObservationServiceTest {
         observation.setId(null); // Simulate invalid input without ID
 
         // Act and Assert
-        assertThrows(IllegalArgumentException.class, () -> observationService.saveObservation(observation),
+        assertThrows(MedSynthException.class, () -> observationService.saveObservation(observation),
                 "Expected IllegalArgumentException for Observation with null ID");
     }
 

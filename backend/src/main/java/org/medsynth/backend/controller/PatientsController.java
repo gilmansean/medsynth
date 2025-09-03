@@ -12,6 +12,7 @@ import lombok.extern.slf4j.Slf4j;
 import org.medsynth.backend.domain.Patient;
 import org.medsynth.backend.dto.PatientDto;
 import org.medsynth.backend.dto.PatientsResponseDto;
+import org.medsynth.backend.exception.MedSynthException;
 import org.medsynth.backend.service.PatientService;
 import org.medsynth.backend.servlet.http.CachedBodyHttpServletRequest;
 import org.springframework.http.HttpStatus;
@@ -178,7 +179,7 @@ public class PatientsController {
 
         try {
             patientService.updatePatient(Patient.fromDto(patientDto));
-        } catch (IllegalArgumentException e) {
+        } catch (MedSynthException e) {
             return ResponseEntity.status(HttpStatus.NOT_FOUND).body(null);
         }
         return ResponseEntity.ok(patientService.getPatient(patientId).toDto());

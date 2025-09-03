@@ -5,6 +5,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.medsynth.backend.domain.Patient;
 import org.medsynth.backend.dto.PatientDto;
+import org.medsynth.backend.exception.MedSynthException;
 import org.medsynth.backend.service.PatientService;
 import org.mockito.Mockito;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -145,7 +146,7 @@ public class PatientsControllerTest {
 
         ObjectMapper objectMapper = new ObjectMapper();
         String patientRequestJson = objectMapper.writeValueAsString(updatedPatient);
-        Mockito.doThrow(new IllegalArgumentException("Can not update a non existent patient. Use save() method instead"))
+        Mockito.doThrow(new MedSynthException("Can not update a non existent patient. Use save() method instead"))
                 .when(patientService).updatePatient(Mockito.any(Patient.class));
 
         // Act & Assert

@@ -5,6 +5,7 @@ import org.hl7.fhir.r4.model.Bundle;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.medsynth.backend.TestUtils;
+import org.medsynth.backend.exception.FhirProcessingException;
 import org.medsynth.backend.processor.handler.FhirHandler;
 import org.medsynth.backend.processor.handler.FhirHandlerRegistry;
 import org.medsynth.backend.processor.plan.BundlePlanner;
@@ -36,7 +37,7 @@ class MessageProcessorTest {
     }
 
     @Test
-    void testProcessAtomicBundle() {
+    void testProcessAtomicBundle() throws FhirProcessingException {
         // Use TestUtils to retrieve an atomic bundle as JSON
         String atomicBundleJson = TestUtils.getAtomicBundleJson();
 

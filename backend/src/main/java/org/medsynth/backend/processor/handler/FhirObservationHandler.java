@@ -2,6 +2,9 @@ package org.medsynth.backend.processor.handler;
 
 import lombok.extern.slf4j.Slf4j;
 import org.hl7.fhir.r4.model.Observation;
+import org.medsynth.backend.exception.FhirHandlerException;
+import org.medsynth.backend.exception.FhirProcessingException;
+import org.medsynth.backend.exception.MedSynthException;
 import org.medsynth.backend.processor.plan.EntryIntent;
 import org.medsynth.backend.processor.plan.Operation;
 import org.medsynth.backend.processor.plan.StepStatus;
@@ -43,45 +46,49 @@ public class FhirObservationHandler implements FhirHandler<Observation> {
      *               the requested operation type and associated resource data.
      * @return a {@link TransactionEntry} summarizing the operation performed on the Observation resource,
      * including the operation type, initial state, resulting state, and the overall transaction status.
-     * @throws Exception if any error occurs during processing, such as database access issues
+     * @throws FhirHandlerException if any error occurs during processing, such as database access issues
      *                   or invalid data in the provided resource.
      */
     @Override
-    public TransactionEntry<Observation> apply(EntryIntent<Observation> intent) throws Exception {
+    public TransactionEntry<Observation> apply(EntryIntent<Observation> intent) throws FhirHandlerException {
         org.medsynth.backend.domain.Observation observation = org.medsynth.backend.domain.Observation.fromFhir(intent.resource());
         org.medsynth.backend.domain.Observation origionalObservation = null;
         org.medsynth.backend.domain.Observation alteredObservation = null;
         Operation operation;
-        switch (intent.action()) {
-            case SAVE:
-                operation = Operation.CREATE;
-                observationService.saveObservation(observation);
-                alteredObservation = observationService.findObservationById(observation.getId());
-                break;
+        try {
+            switch (intent.action()) {
+                case SAVE:
+                    operation = Operation.CREATE;
+                    observationService.saveObservation(observation);
+                    alteredObservation = observationService.findObservationById(observation.getId());
+                    break;
 
-            case UPDATE:
-                operation = UPDATE;
-                origionalObservation = observationService.findObservationById(observation.getId());
-                observationService.updateObservation(observation);
-                alteredObservation = observationService.findObservationById(observation.getId());
-                break;
+                case UPDATE:
+                    operation = UPDATE;
+                    origionalObservation = observationService.findObservationById(observation.getId());
+                    observationService.updateObservation(observation);
+                    alteredObservation = observationService.findObservationById(observation.getId());
+                    break;
 
-            case DELETE:
-                operation = DELETE;
-                origionalObservation = observationService.findObservationById(observation.getId());
-                observationService.deleteObservation(observation.getId());
-                break;
+                case DELETE:
+                    operation = DELETE;
+                    origionalObservation = observationService.findObservationById(observation.getId());
+                    observationService.deleteObservation(observation.getId());
+                    break;
 
-            case RETRIEVE:
-                operation = NOOP;
-                origionalObservation = observationService.findObservationById(observation.getId());
-                alteredObservation = origionalObservation;
+                case RETRIEVE:
+                    operation = NOOP;
+                    origionalObservation = observationService.findObservationById(observation.getId());
+                    alteredObservation = origionalObservation;
 
-            default:
-                // skip unrecognized action types
-                operation = NOOP;
-                log.info("Unhandled Action Type {} for observation id {}", intent.action(), observation.getId());
-                break;
+                default:
+                    // skip unrecognized action types
+                    operation = NOOP;
+                    log.info("Unhandled Action Type {} for observation id {}", intent.action(), observation.getId());
+                    break;
+            }
+        } catch (MedSynthException e) {
+            throw new FhirHandlerException(e);
         }
         return new TransactionEntry<Observation>(operation,
                 Observation.class,
@@ -100,30 +107,34 @@ public class FhirObservationHandler implements FhirHandler<Observation> {
      * @param step the transaction step containing information about
      *             the operation to be reverted, including the before
      *             and after snapshots of the Observation entity.
-     * @throws Exception if an exception occurs during the rollback operation.
+     * @throws FhirHandlerException if an exception occurs during the rollback operation.
      */
     @Override
-    public void rollback(TransactionEntry<Observation> step) throws Exception {
+    public void rollback(TransactionEntry<Observation> step) throws FhirHandlerException {
 
-        switch (step.operation()) {
-            case CREATE -> {
-                if (step.afterSnapshot().getId() != null) {
-                    observationService.deleteObservation(step.afterSnapshot().getId());
+        try {
+            switch (step.operation()) {
+                case CREATE -> {
+                    if (step.afterSnapshot().getId() != null) {
+                        observationService.deleteObservation(step.afterSnapshot().getId());
+                    }
+                }
+                case UPDATE -> {
+                    if (step.beforeSnapshot() != null && step.beforeSnapshot().getId() != null) {
+                        observationService.updateObservation(org.medsynth.backend.domain.Observation.fromFhir(step.beforeSnapshot()));
+                    }
+                }
+                case DELETE -> {
+                    if (step.beforeSnapshot() != null && step.beforeSnapshot().getId() != null) {
+                        observationService.saveObservation(org.medsynth.backend.domain.Observation.fromFhir(step.beforeSnapshot()));
+                    }
+                }
+                case NOOP -> {
+                    // Nothing to revert.  Happy times!
                 }
             }
-            case UPDATE -> {
-                if (step.beforeSnapshot() != null && step.beforeSnapshot().getId() != null) {
-                    observationService.updateObservation(org.medsynth.backend.domain.Observation.fromFhir(step.beforeSnapshot()));
-                }
-            }
-            case DELETE -> {
-                if (step.beforeSnapshot() != null && step.beforeSnapshot().getId() != null) {
-                    observationService.saveObservation(org.medsynth.backend.domain.Observation.fromFhir(step.beforeSnapshot()));
-                }
-            }
-            case NOOP -> {
-                // Nothing to revert.  Happy times!
-            }
+        } catch (MedSynthException e) {
+            throw new FhirHandlerException(e);
         }
     }
 

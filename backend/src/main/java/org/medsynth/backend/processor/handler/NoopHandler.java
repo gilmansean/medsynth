@@ -1,6 +1,7 @@
 package org.medsynth.backend.processor.handler;
 
 import org.hl7.fhir.r4.model.Resource;
+import org.medsynth.backend.exception.FhirHandlerException;
 import org.medsynth.backend.processor.plan.EntryIntent;
 import org.medsynth.backend.processor.plan.Operation;
 import org.medsynth.backend.processor.plan.StepStatus;
@@ -31,10 +32,10 @@ public final class NoopHandler implements FhirHandler<Resource> {
      *               performed on a specific FHIR resource. It includes the resource type,
      *               action, index, full URL, and additional contextual details.
      * @return A {@code TransactionEntry} indicating a no-operation with an applied status.
-     * @throws Exception If an error occurs during the processing of the intent.
+     * @throws FhirHandlerException If an error occurs during the processing of the intent.
      */
     @Override
-    public TransactionEntry<Resource> apply(EntryIntent<Resource> intent) throws Exception {
+    public TransactionEntry<Resource> apply(EntryIntent<Resource> intent) throws FhirHandlerException {
         if (warn) {
             log.warn("Dropping unhandled resource type={} index={} fullUrl={} action={}",
                     intent.resourceHint(), intent.index(), intent.fullUrl(), intent.action());
@@ -51,10 +52,10 @@ public final class NoopHandler implements FhirHandler<Resource> {
      * @param step The {@code TransactionEntry} instance that represents the operation
      *             to be rolled back. Contains information about the transaction type,
      *             the resource state before and after the operation, and other details.
-     * @throws Exception If an unexpected error occurs during the rollback process.
+     * @throws FhirHandlerException If an unexpected error occurs during the rollback process.
      */
     @Override
-    public void rollback(TransactionEntry<Resource> step) throws Exception {
+    public void rollback(TransactionEntry<Resource> step) throws FhirHandlerException {
         //Do nothing for noop, nothing was done in the first place.
     }
 

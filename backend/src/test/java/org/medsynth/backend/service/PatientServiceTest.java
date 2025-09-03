@@ -3,6 +3,8 @@ package org.medsynth.backend.service;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.medsynth.backend.domain.Patient;
+import org.medsynth.backend.exception.FhirHandlerException;
+import org.medsynth.backend.exception.MedSynthException;
 import org.medsynth.backend.repository.DataRepository;
 import org.medsynth.backend.repository.RepositoryProvider;
 import org.medsynth.backend.repository.inmemory.InMemoryRepositoryProvider;
@@ -22,7 +24,7 @@ public class PatientServiceTest {
     private final PatientService patientService = new PatientService(repositoryProvider);
 
     @Test
-    void testSavePatient_Success() {
+    void testSavePatient_Success() throws MedSynthException {
         // Arrange
         Patient patient = createValidPatient();
 
@@ -45,12 +47,12 @@ public class PatientServiceTest {
     @Test
     void testSavePatient_NullPatient_ThrowsException() {
         // Act & Assert
-        assertThrows(IllegalArgumentException.class, () ->
+        assertThrows(MedSynthException.class, () ->
                 patientService.savePatient(null));
     }
 
     @Test
-    void testFindPatientById_Success() {
+    void testFindPatientById_Success() throws MedSynthException {
         // Arrange
         Patient patient = createValidPatient();
         patientService.savePatient(patient);
@@ -72,7 +74,7 @@ public class PatientServiceTest {
     }
 
     @Test
-    void testDeletePatient_Success() {
+    void testDeletePatient_Success() throws MedSynthException {
         // Arrange
         Patient patient = createValidPatient();
         patientService.savePatient(patient);
@@ -94,7 +96,7 @@ public class PatientServiceTest {
     }
 
     @Test
-    void testSavePatient_DuplicateId_ThrowsException() {
+    void testSavePatient_DuplicateId_ThrowsException() throws MedSynthException {
         // Arrange
         Patient patient1 = createValidPatient();
         Patient patient2 = createValidPatient();
@@ -102,12 +104,12 @@ public class PatientServiceTest {
         patientService.savePatient(patient1);
 
         // Act & Assert
-        assertThrows(IllegalArgumentException.class, () ->
+        assertThrows(MedSynthException.class, () ->
                 patientService.savePatient(patient2));
     }
 
     @Test
-    void testUpdatePatient_Success() {
+    void testUpdatePatient_Success() throws MedSynthException {
         // Arrange
         Patient existingPatient = createValidPatient();
         patientService.savePatient(existingPatient);
@@ -134,13 +136,13 @@ public class PatientServiceTest {
         nonExistentPatient.setFirstName("Non Existent");
 
         // Act & Assert
-        assertThrows(IllegalArgumentException.class, () -> patientService.updatePatient(nonExistentPatient));
+        assertThrows(MedSynthException.class, () -> patientService.updatePatient(nonExistentPatient));
     }
 
     @Test
     void testUpdatePatient_NullPatient_ThrowsException() {
         // Act & Assert
-        assertThrows(IllegalArgumentException.class, () -> patientService.updatePatient(null));
+        assertThrows(MedSynthException.class, () -> patientService.updatePatient(null));
     }
 
     @Test
@@ -150,7 +152,7 @@ public class PatientServiceTest {
         patient.setFirstName("Invalid Patient");
 
         // Act & Assert
-        assertThrows(IllegalArgumentException.class, () -> patientService.updatePatient(patient));
+        assertThrows(MedSynthException.class, () -> patientService.updatePatient(patient));
     }
 
     @Test
@@ -161,14 +163,14 @@ public class PatientServiceTest {
         updatedPatient.setFirstName("Non Existent Name");
 
         // Act
-        assertThrows(IllegalArgumentException.class, () -> patientService.updatePatient(updatedPatient));
+        assertThrows(MedSynthException.class, () -> patientService.updatePatient(updatedPatient));
 
         // Assert
         assertEquals(0, dataRepository.findAll().size()); // No new patients should be present
     }
 
     @Test
-    void testGetAllPatients() {
+    void testGetAllPatients() throws MedSynthException {
         // Arrange
         Patient patient1 = createValidPatient();
         Patient patient2 = createValidPatient();
@@ -191,7 +193,7 @@ public class PatientServiceTest {
         patient.setId(null);
 
         // Act & Assert
-        assertThrows(IllegalArgumentException.class, () ->
+        assertThrows(MedSynthException.class, () ->
                 patientService.savePatient(patient));
     }
 
@@ -201,12 +203,12 @@ public class PatientServiceTest {
         Patient patient = new Patient();
 
         // Act & Assert
-        assertThrows(IllegalArgumentException.class, () ->
+        assertThrows(MedSynthException.class, () ->
                 patientService.savePatient(patient));
     }
 
     @Test
-    void testDeletePatient_ThenRetrieve() {
+    void testDeletePatient_ThenRetrieve() throws MedSynthException {
         // Arrange
         Patient patient = createValidPatient();
         patientService.savePatient(patient);

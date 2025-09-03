@@ -2,6 +2,7 @@ package org.medsynth.backend.service;
 
 import lombok.extern.slf4j.Slf4j;
 import org.medsynth.backend.domain.Patient;
+import org.medsynth.backend.exception.MedSynthException;
 import org.medsynth.backend.repository.DataRepository;
 import org.medsynth.backend.repository.RepositoryProvider;
 import org.springframework.stereotype.Service;
@@ -21,6 +22,7 @@ public class PatientService {
     private final DataRepository<Patient> dataRepository;
 
     public PatientService(RepositoryProvider repositoryProvider) {
+        log.info("Initializing PatientService with repository: {}", repositoryProvider);
         this.dataRepository = repositoryProvider.getRepository(Patient.class);
         if (this.dataRepository == null) {
             log.error("No data repository found");
@@ -36,16 +38,17 @@ public class PatientService {
      * @param patient the Patient entity to be saved. Must not be null, and must have a unique ID.
      * @throws IllegalArgumentException if the patient is null, has a null ID, or if the ID already exists in the repository.
      */
-    public void savePatient(Patient patient) {
+    public void savePatient(Patient patient) throws MedSynthException {
         if (patient == null || patient.getId() == null) {
             log.error("Can not save a null patient.");
-            throw new IllegalArgumentException("Can not save a null patient.");
+            throw new MedSynthException("Can not save a null patient.");
         }
         if (dataRepository.existsById(patient.getId())) {
             log.error("Duplicate ID detected.  Use update() method instead");
-            throw new IllegalArgumentException("Duplicate ID detected.  Use update() method instead");
+            throw new MedSynthException("Duplicate ID detected.  Use update() method instead");
         }
         dataRepository.save(patient.getId(), patient);
+        log.info("Saved patient with ID {}", patient.getId());
     }
 
     /**
@@ -56,16 +59,17 @@ public class PatientService {
      * @param patient the Patient entity to be updated. Must not be null and must have an existing ID in the repository.
      * @throws IllegalArgumentException if the patient is null, has a null ID, or if the ID does not exist in the repository.
      */
-    public void updatePatient(Patient patient) {
+    public void updatePatient(Patient patient) throws MedSynthException {
         if (patient == null || patient.getId() == null) {
             log.error("Can not save a null patient.");
-            throw new IllegalArgumentException("Can not save a null patient.");
+            throw new MedSynthException("Can not save a null patient.");
         }
         if (!dataRepository.existsById(patient.getId())) {
             log.error("Can not update a non existent patient.  Use save() method instead");
-            throw new IllegalArgumentException("Can not update a non existent patient.  Use save() method instead");
+            throw new MedSynthException("Can not update a non existent patient.  Use save() method instead");
         }
         dataRepository.save(patient.getId(), patient);
+        log.info("Updated patient with ID {}", patient.getId());
     }
 
     /**

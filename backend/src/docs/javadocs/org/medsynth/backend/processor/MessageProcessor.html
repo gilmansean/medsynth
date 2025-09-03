@@ -248,13 +248,13 @@ loadScripts(document, 'script');</script>
 <h3>process</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">process</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;hl7Message)</span>
-             throws <span class="exceptions"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Exception.html" title="class or interface in java.lang" class="external-link">Exception</a></span></div>
+             throws <span class="exceptions"><a href="../exception/MedSynthException.html" title="class in org.medsynth.backend.exception">MedSynthException</a></span></div>
 <div class="block">Processes an HL7 message by converting it to a FHIR Bundle and further processing the Bundle.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>hl7Message</code> - the HL7 message to be transformed into a FHIR Bundle and processed</dd>
 <dt>Throws:</dt>
-<dd><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Exception.html" title="class or interface in java.lang" class="external-link">Exception</a></code> - if an error occurs during HL7 to FHIR conversion or processing the FHIR Bundle</dd>
+<dd><code><a href="../exception/MedSynthException.html" title="class in org.medsynth.backend.exception">MedSynthException</a></code> - if an error occurs during HL7 to FHIR conversion or processing the FHIR Bundle</dd>
 </dl>
 </div>
 </section>
@@ -264,14 +264,14 @@ loadScripts(document, 'script');</script>
 <h3>process</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">process</span><wbr><span class="parameters">(org.hl7.fhir.r4.model.Bundle&nbsp;bundle)</span>
-             throws <span class="exceptions"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Exception.html" title="class or interface in java.lang" class="external-link">Exception</a></span></div>
+             throws <span class="exceptions"><a href="../exception/MedSynthException.html" title="class in org.medsynth.backend.exception">MedSynthException</a></span></div>
 <div class="block">Processes the given bundle by creating an ingestion plan and determining
  whether to process it atomically or non-transactionally.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>bundle</code> - the bundle to be processed</dd>
 <dt>Throws:</dt>
-<dd><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Exception.html" title="class or interface in java.lang" class="external-link">Exception</a></code> - if an error occurs during bundle processing</dd>
+<dd><code><a href="../exception/MedSynthException.html" title="class in org.medsynth.backend.exception">MedSynthException</a></code> - if an error occurs during bundle processing</dd>
 </dl>
 </div>
 </section>
@@ -281,10 +281,10 @@ loadScripts(document, 'script');</script>
 <h3>processAtomicBundle</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">processAtomicBundle</span><wbr><span class="parameters">(<a href="plan/IngestionPlan.html" title="class in org.medsynth.backend.processor.plan">IngestionPlan</a>&nbsp;plan)</span>
-                          throws <span class="exceptions"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Exception.html" title="class or interface in java.lang" class="external-link">Exception</a></span></div>
+                          throws <span class="exceptions"><a href="../exception/FhirProcessingException.html" title="class in org.medsynth.backend.exception">FhirProcessingException</a></span></div>
 <dl class="notes">
 <dt>Throws:</dt>
-<dd><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Exception.html" title="class or interface in java.lang" class="external-link">Exception</a></code></dd>
+<dd><code><a href="../exception/FhirProcessingException.html" title="class in org.medsynth.backend.exception">FhirProcessingException</a></code></dd>
 </dl>
 </div>
 </section>
@@ -293,7 +293,12 @@ loadScripts(document, 'script');</script>
 <section class="detail" id="processNonTransactionalBundle(org.medsynth.backend.processor.plan.IngestionPlan)">
 <h3>processNonTransactionalBundle</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">processNonTransactionalBundle</span><wbr><span class="parameters">(<a href="plan/IngestionPlan.html" title="class in org.medsynth.backend.processor.plan">IngestionPlan</a>&nbsp;plan)</span></div>
+<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">processNonTransactionalBundle</span><wbr><span class="parameters">(<a href="plan/IngestionPlan.html" title="class in org.medsynth.backend.processor.plan">IngestionPlan</a>&nbsp;plan)</span>
+                                    throws <span class="exceptions"><a href="../exception/FhirProcessingException.html" title="class in org.medsynth.backend.exception">FhirProcessingException</a></span></div>
+<dl class="notes">
+<dt>Throws:</dt>
+<dd><code><a href="../exception/FhirProcessingException.html" title="class in org.medsynth.backend.exception">FhirProcessingException</a></code></dd>
+</dl>
 </div>
 </section>
 </li>

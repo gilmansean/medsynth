@@ -255,7 +255,8 @@ loadScripts(document, 'script');</script>
 <h3>getHandler</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="type-parameters">&lt;T extends org.hl7.fhir.r4.model.Resource&gt;</span>
-<span class="return-type"><a href="FhirHandler.html" title="interface in org.medsynth.backend.processor.handler">FhirHandler</a>&lt;T&gt;</span>&nbsp;<span class="element-name">getHandler</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a>&lt;T&gt;&nbsp;type)</span></div>
+<span class="return-type"><a href="FhirHandler.html" title="interface in org.medsynth.backend.processor.handler">FhirHandler</a>&lt;T&gt;</span>&nbsp;<span class="element-name">getHandler</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a>&lt;T&gt;&nbsp;type)</span>
+                   throws <span class="exceptions"><a href="../../exception/FhirProcessingException.html" title="class in org.medsynth.backend.exception">FhirProcessingException</a></span></div>
 <div class="block">Retrieves the appropriate <a href="FhirHandler.html" title="interface in org.medsynth.backend.processor.handler"><code>FhirHandler</code></a> instance for the specified FHIR resource type.
  The method first attempts to directly match the provided class type with available handlers.
  If no exact match is found, it checks for superclass or interface compatibility.
@@ -270,6 +271,7 @@ loadScripts(document, 'script');</script>
 <dd>the <a href="FhirHandler.html" title="interface in org.medsynth.backend.processor.handler"><code>FhirHandler</code></a> instance capable of handling the specified resource type.</dd>
 <dt>Throws:</dt>
 <dd><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/IllegalArgumentException.html" title="class or interface in java.lang" class="external-link">IllegalArgumentException</a></code> - if no handler is found for the resource type and the policy is set to fail.</dd>
+<dd><code><a href="../../exception/FhirProcessingException.html" title="class in org.medsynth.backend.exception">FhirProcessingException</a></code></dd>
 </dl>
 </div>
 </section>

@@ -153,7 +153,7 @@ loadScripts(document, 'script');</script>
 <h3>apply</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="return-type"><a href="../plan/TransactionEntry.html" title="class in org.medsynth.backend.processor.plan">TransactionEntry</a>&lt;<a href="FhirHandler.html" title="type parameter in FhirHandler">T</a>&gt;</span>&nbsp;<span class="element-name">apply</span><wbr><span class="parameters">(<a href="../plan/EntryIntent.html" title="class in org.medsynth.backend.processor.plan">EntryIntent</a>&lt;<a href="FhirHandler.html" title="type parameter in FhirHandler">T</a>&gt;&nbsp;intent)</span>
-                   throws <span class="exceptions"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Exception.html" title="class or interface in java.lang" class="external-link">Exception</a></span></div>
+                   throws <span class="exceptions"><a href="../../exception/FhirHandlerException.html" title="class in org.medsynth.backend.exception">FhirHandlerException</a></span></div>
 <div class="block">Applies the given intent to perform an operation on the associated FHIR resource.
  This method processes the specified intent, executes the corresponding action,
  and returns a <code>TransactionEntry</code> that outlines the details of the operation
@@ -167,7 +167,7 @@ loadScripts(document, 'script');</script>
 <dd>A <code>TransactionEntry</code> that provides information about the
  operation performed, its outcome, and how to reverse it if needed.</dd>
 <dt>Throws:</dt>
-<dd><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Exception.html" title="class or interface in java.lang" class="external-link">Exception</a></code> - If an error occurs while processing the intent.</dd>
+<dd><code><a href="../../exception/FhirHandlerException.html" title="class in org.medsynth.backend.exception">FhirHandlerException</a></code> - If an error occurs while processing the intent.</dd>
 </dl>
 </div>
 </section>
@@ -177,7 +177,7 @@ loadScripts(document, 'script');</script>
 <h3>rollback</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="return-type">void</span>&nbsp;<span class="element-name">rollback</span><wbr><span class="parameters">(<a href="../plan/TransactionEntry.html" title="class in org.medsynth.backend.processor.plan">TransactionEntry</a>&lt;<a href="FhirHandler.html" title="type parameter in FhirHandler">T</a>&gt;&nbsp;step)</span>
-       throws <span class="exceptions"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Exception.html" title="class or interface in java.lang" class="external-link">Exception</a></span></div>
+       throws <span class="exceptions"><a href="../../exception/FhirProcessingException.html" title="class in org.medsynth.backend.exception">FhirProcessingException</a></span></div>
 <div class="block">Reverts the effects of the specified transaction step, ensuring that the operation
  is undone in an idempotent manner. This method is expected to handle rollback
  actions appropriately based on the operation type (CREATE, UPDATE, DELETE, or NOOP)
@@ -188,7 +188,7 @@ loadScripts(document, 'script');</script>
              be rolled back. It contains details about the operation type, resource
              state before and after the operation, and other contextual information.</dd>
 <dt>Throws:</dt>
-<dd><code><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Exception.html" title="class or interface in java.lang" class="external-link">Exception</a></code> - If an error occurs during the rollback process.</dd>
+<dd><code><a href="../../exception/FhirProcessingException.html" title="class in org.medsynth.backend.exception">FhirProcessingException</a></code> - If an error occurs during the rollback process.</dd>
 </dl>
 </div>
 </section>

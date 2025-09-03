@@ -2,6 +2,8 @@ package org.medsynth.backend.processor.handler;
 
 import lombok.extern.slf4j.Slf4j;
 import org.hl7.fhir.r4.model.Patient;
+import org.medsynth.backend.exception.FhirHandlerException;
+import org.medsynth.backend.exception.MedSynthException;
 import org.medsynth.backend.processor.plan.EntryIntent;
 import org.medsynth.backend.processor.plan.Operation;
 import org.medsynth.backend.processor.plan.StepStatus;
@@ -59,10 +61,10 @@ public class FhirPatientHandler implements FhirHandler<Patient> {
      * @param intent the intent encapsulating the action type and the patient data to be processed
      * @return a `TransactionEntry<org.hl7.fhir.r4.model.Patient>` object containing details about the transaction, including
      * the operation performed, patient data before and after the operation, and the transaction status
-     * @throws Exception if an error occurs during the operation
+     * @throws FhirHandlerException if an error occurs during the operation
      */
     @Override
-    public TransactionEntry<Patient> apply(EntryIntent<Patient> intent) throws Exception {
+    public TransactionEntry<Patient> apply(EntryIntent<Patient> intent) throws FhirHandlerException {
         if (intent == null) {
             throw new IllegalArgumentException("EntryIntent cannot be null");
         }
@@ -70,36 +72,41 @@ public class FhirPatientHandler implements FhirHandler<Patient> {
         org.medsynth.backend.domain.Patient origionalPatient = null;
         org.medsynth.backend.domain.Patient alteredPatient = null;
         Operation operation;
-        switch (intent.action()) {
-            case SAVE:  // For creating a new Patient (e.g., ADT^A01)
-                operation = Operation.CREATE;
-                patientService.savePatient(patient);
-                alteredPatient = patientService.getPatient(patient.getId());
-                break;
+        log.info("Processing Patient {} Operation {}", patient.getId(), intent.action());
+        try {
+            switch (intent.action()) {
+                case SAVE:  // For creating a new Patient (e.g., ADT^A01)
+                    operation = Operation.CREATE;
+                    patientService.savePatient(patient);
+                    alteredPatient = patientService.getPatient(patient.getId());
+                    break;
 
-            case UPDATE:  // For updating an existing Patient (e.g., ADT^A08)
-                operation = UPDATE;
-                origionalPatient = patientService.getPatient(patient.getId());
-                patientService.updatePatient(patient);
-                alteredPatient = patientService.getPatient(patient.getId());
-                break;
+                case UPDATE:  // For updating an existing Patient (e.g., ADT^A08)
+                    operation = UPDATE;
+                    origionalPatient = patientService.getPatient(patient.getId());
+                    patientService.updatePatient(patient);
+                    alteredPatient = patientService.getPatient(patient.getId());
+                    break;
 
-            case DELETE:  // Hypothetical delete action type
-                operation = DELETE;
-                origionalPatient = patientService.getPatient(patient.getId());
-                patientService.deletePatient(patient.getId());
-                break;
+                case DELETE:  // Hypothetical delete action type
+                    operation = DELETE;
+                    origionalPatient = patientService.getPatient(patient.getId());
+                    patientService.deletePatient(patient.getId());
+                    break;
 
-            case RETRIEVE:
-                operation = NOOP;
-                origionalPatient = patientService.getPatient(patient.getId());
-                alteredPatient = origionalPatient;
+                case RETRIEVE:
+                    operation = NOOP;
+                    origionalPatient = patientService.getPatient(patient.getId());
+                    alteredPatient = origionalPatient;
 
-            default:
-                // skip unrecognized action types
-                operation = NOOP;
-                log.info("Unhandled Action Type {} for patient id {}", intent.action(), patient.getId());
-                break;
+                default:
+                    // skip unrecognized action types
+                    operation = NOOP;
+                    log.info("Unhandled Action Type {} for patient id {}", intent.action(), patient.getId());
+                    break;
+            }
+        } catch (MedSynthException e) {
+            throw new FhirHandlerException(e);
         }
         return new TransactionEntry<Patient>(operation,
                 Patient.class,
@@ -116,35 +123,40 @@ public class FhirPatientHandler implements FhirHandler<Patient> {
      *
      * @param step The transaction entry containing information about the operation,
      *             as well as the before and after snapshots of the patient record.
-     * @throws Exception If an error occurs while performing the rollback operation.
+     * @throws FhirHandlerException If an error occurs while performing the rollback operation.
      */
     @Override
-    public void rollback(TransactionEntry<Patient> step) throws Exception {
+    public void rollback(TransactionEntry<Patient> step) throws FhirHandlerException {
         if (step == null) {
             throw new IllegalArgumentException("TransactionEntry cannot be null");
         }
         if (step.operation() == null) {
             throw new IllegalArgumentException("TransactionEntry operation cannot be null");
         }
-        switch (step.operation()) {
-            case CREATE -> {
-                if (step.afterSnapshot().getId() != null) {
-                    patientService.deletePatient(step.afterSnapshot().getId());
+        log.info("Performing Rollback for Patient {} Operation {}", step.beforeSnapshot() == null ? null : step.beforeSnapshot().getId(), step.operation());
+        try {
+            switch (step.operation()) {
+                case CREATE -> {
+                    if (step.afterSnapshot().getId() != null) {
+                        patientService.deletePatient(step.afterSnapshot().getId());
+                    }
+                }
+                case UPDATE -> {
+                    if (step.beforeSnapshot() != null && step.beforeSnapshot().getId() != null) {
+                        patientService.updatePatient(org.medsynth.backend.domain.Patient.fromFhir(step.beforeSnapshot()));
+                    }
+                }
+                case DELETE -> {
+                    if (step.beforeSnapshot() != null && step.beforeSnapshot().getId() != null) {
+                        patientService.savePatient(org.medsynth.backend.domain.Patient.fromFhir(step.beforeSnapshot()));
+                    }
+                }
+                case NOOP -> {
+                    // Nothing to revert.  Happy times!
                 }
             }
-            case UPDATE -> {
-                if (step.beforeSnapshot() != null && step.beforeSnapshot().getId() != null) {
-                    patientService.updatePatient(org.medsynth.backend.domain.Patient.fromFhir(step.beforeSnapshot()));
-                }
-            }
-            case DELETE -> {
-                if (step.beforeSnapshot() != null && step.beforeSnapshot().getId() != null) {
-                    patientService.savePatient(org.medsynth.backend.domain.Patient.fromFhir(step.beforeSnapshot()));
-                }
-            }
-            case NOOP -> {
-                // Nothing to revert.  Happy times!
-            }
+        } catch (MedSynthException e) {
+            throw new FhirHandlerException(e);
         }
     }
 

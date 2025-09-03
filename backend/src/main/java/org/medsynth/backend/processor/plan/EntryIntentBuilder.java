@@ -27,22 +27,22 @@ public final class EntryIntentBuilder {
      * This method interprets the request metadata for each bundle entry to determine the
      * desired action and associates it with the corresponding resource and its context.
      *
-     * @param b the FHIR Bundle containing the entries to be processed. The bundle may represent
+     * @param bundle the FHIR Bundle containing the entries to be processed. The bundle may represent
      *          a TRANSACTION, BATCH, or other operation types that include entry-level requests.
      * @return a list of EntryIntent objects encapsulating the action, resource metadata, and
      * positional/contextual information for each entry in the provided bundle.
      */
     @SuppressWarnings("unchecked")
-    public static List<EntryIntent<? extends Resource>> fromTransactionOrBatch(Bundle b) {
+    public static List<EntryIntent<? extends Resource>> fromTransactionOrBatch(Bundle bundle) {
         List<EntryIntent<? extends Resource>> out = new ArrayList<>();
-        List<Bundle.BundleEntryComponent> es = b.getEntry();
+        List<Bundle.BundleEntryComponent> bundleEntry = bundle.getEntry();
 
-        for (int i = 0; i < es.size(); i++) {
-            var e = es.get(i);
-            var r = e.getResource();
-            var req = e.getRequest();
+        for (int index = 0; index < bundleEntry.size(); index++) {
+            var entry = bundleEntry.get(index);
+            var resource = entry.getResource();
+            var request = entry.getRequest();
 
-            Action a = (req == null || !req.hasMethod()) ? Action.UNKNOWN : switch (req.getMethod()) {
+            Action action = (request == null || !request.hasMethod()) ? Action.UNKNOWN : switch (request.getMethod()) {
                 case HEAD, NULL -> null;
                 case POST -> Action.SAVE;
                 case PUT, PATCH -> Action.UPDATE;
@@ -50,24 +50,24 @@ public final class EntryIntentBuilder {
                 case GET -> Action.RETRIEVE;
             };
 
-            EntryRequestSnapshot snap = (req == null) ? null : new EntryRequestSnapshot(
-                    req.hasMethod() ? req.getMethod().toCode() : null,
-                    req.getUrl(),
-                    req.getIfNoneExist(),
-                    req.getIfMatch(),
-                    req.getIfNoneMatch()
+            EntryRequestSnapshot snapshot = (request == null) ? null : new EntryRequestSnapshot(
+                    request.hasMethod() ? request.getMethod().toCode() : null,
+                    request.getUrl(),
+                    request.getIfNoneExist(),
+                    request.getIfMatch(),
+                    request.getIfNoneMatch()
             );
 
-            Class<? extends Resource> clazz = (r == null) ? null : r.getClass();
+            Class<? extends Resource> clazz = (resource == null) ? null : resource.getClass();
             out.add(new EntryIntent<>(
-                    a,
+                    action,
                     (Class<Resource>) clazz,
-                    (req != null && req.hasMethod()) ? req.getMethod().toCode() : "none",
-                    (r != null) ? r.fhirType() : null,
-                    r,
-                    snap,
-                    e.hasFullUrl() ? e.getFullUrl() : null,
-                    i
+                    (request != null && request.hasMethod()) ? request.getMethod().toCode() : "none",
+                    (resource != null) ? resource.fhirType() : null,
+                    resource,
+                    snapshot,
+                    entry.hasFullUrl() ? entry.getFullUrl() : null,
+                    index
             ));
         }
         return out;
@@ -89,24 +89,24 @@ public final class EntryIntentBuilder {
         List<EntryIntent<? extends Resource>> out = new ArrayList<>();
         List<Bundle.BundleEntryComponent> bundleEntry = bundle.getEntry();
 
-        for (int i = 0; i < bundleEntry.size(); i++) {
-            var e = bundleEntry.get(i);
-            var r = e.getResource();
-            if (r == null || r instanceof MessageHeader) {
+        for (int index = 0; index < bundleEntry.size(); index++) {
+            var entry = bundleEntry.get(index);
+            var resource = entry.getResource();
+            if (resource == null || resource instanceof MessageHeader) {
                 out.add(new EntryIntent<>(
-                        Action.UNKNOWN, null, "message-skip", null, null, null, e.getFullUrl(), i
+                        Action.UNKNOWN, null, "message-skip", null, null, null, entry.getFullUrl(), index
                 ));
                 continue;
             }
             out.add(new EntryIntent<>(
                     Action.SAVE,
-                    (Class<Resource>) r.getClass(),
+                    (Class<Resource>) resource.getClass(),
                     "message-upsert",
-                    r.fhirType(),
-                    r,
+                    resource.fhirType(),
+                    resource,
                     null, // no entry.request in message bundles
-                    e.hasFullUrl() ? e.getFullUrl() : null,
-                    i
+                    entry.hasFullUrl() ? entry.getFullUrl() : null,
+                    index
             ));
         }
         return out;
@@ -126,24 +126,24 @@ public final class EntryIntentBuilder {
     @SuppressWarnings("unchecked")
     public static List<EntryIntent<? extends Resource>> heuristicUpserts(Bundle b) {
         List<EntryIntent<? extends Resource>> out = new ArrayList<>();
-        List<Bundle.BundleEntryComponent> es = b.getEntry();
+        List<Bundle.BundleEntryComponent> bundleEntry = b.getEntry();
 
-        for (int i = 0; i < es.size(); i++) {
-            var e = es.get(i);
-            var r = e.getResource();
-            if (r == null) {
-                out.add(new EntryIntent<>(Action.UNKNOWN, null, "none", null, null, null, e.getFullUrl(), i));
+        for (int index = 0; index < bundleEntry.size(); index++) {
+            var entry = bundleEntry.get(index);
+            var resource = entry.getResource();
+            if (resource == null) {
+                out.add(new EntryIntent<>(Action.UNKNOWN, null, "none", null, null, null, entry.getFullUrl(), index));
                 continue;
             }
             out.add(new EntryIntent<>(
                     Action.SAVE,
-                    (Class<Resource>) r.getClass(),
+                    (Class<Resource>) resource.getClass(),
                     "heuristic-upsert",
-                    r.fhirType(),
-                    r,
+                    resource.fhirType(),
+                    resource,
                     null,
-                    e.hasFullUrl() ? e.getFullUrl() : null,
-                    i
+                    entry.hasFullUrl() ? entry.getFullUrl() : null,
+                    index
             ));
         }
         return out;
