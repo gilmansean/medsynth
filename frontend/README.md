@@ -1,15 +1,20 @@
 # MedSynth Frontend (Under Construction)
 
 **Status**: 🚧 *Under Construction*  
-The MedSynth frontend module is currently in its **early design and development phase**. This module will serve as the dashboard and visualization layer for the MedSynth platform, providing healthcare professionals with an intuitive interface to interact with synthetic FHIR data.
+The MedSynth frontend module is currently in its **early design and development phase**. This module will serve as the
+dashboard and visualization layer for the MedSynth platform, providing healthcare professionals with an intuitive
+interface to interact with synthetic FHIR data.
 
 ---
 
 ## Overview
 
-This module is intended to be a **single-page application (SPA)** built with **React**, leveraging modern web development tools such as **Vite**, **TypeScript**, and **React Query**, with a focus on scalability and modularity. Its primary purpose is to display and interact with FHIR patient data processed by the backend API.
+This module is intended to be a **single-page application (SPA)** built with **React**, leveraging modern web
+development tools such as **Vite**, **TypeScript**, and **React Query**, with a focus on scalability and modularity. Its
+primary purpose is to display and interact with FHIR patient data processed by the backend API.
 
 The frontend module will feature:
+
 - A **dashboard view** for high-level data insights.
 - A **patient search page** with filters and search capabilities.
 - A **patient detail view** with timeline-based visualizations.
@@ -54,11 +59,13 @@ The following features are intended to be included in the frontend module:
 
 ## Installation and Setup (Projected)
 
-The following setup reflects the anticipated structure and usage once the module is complete. Details may change as we progress further in development.
+The following setup reflects the anticipated structure and usage once the module is complete. Details may change as we
+progress further in development.
 
 ### Prerequisites
 
 Ensure the following are installed:
+
 - **Node.js** (18+)
 - **npm** or **yarn** (npm is used in examples below)
 
@@ -88,6 +95,7 @@ Ensure the following are installed:
 ### Scripts
 
 The following npm scripts are planned for ease of use:
+
 - `npm run dev`: Start the development server.
 - `npm run build`: Build the app for production.
 - `npm run preview`: Serve the production build locally for testing.
@@ -97,7 +105,10 @@ The following npm scripts are planned for ease of use:
 ## Development Status and Roadmap
 
 ### Current Status
-As of now, the frontend module is still in the **design and construction phase**, and feature development is ongoing. While the structure and dependencies are being scaffolded, critical features like the dashboard, patient search, and detail view are yet to be developed.
+
+As of now, the frontend module is still in the **design and construction phase**, and feature development is ongoing.
+While the structure and dependencies are being scaffolded, critical features like the dashboard, patient search, and
+detail view are yet to be developed.
 
 ### Roadmap
 

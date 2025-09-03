@@ -28,7 +28,7 @@ public final class EntryIntentBuilder {
      * desired action and associates it with the corresponding resource and its context.
      *
      * @param bundle the FHIR Bundle containing the entries to be processed. The bundle may represent
-     *          a TRANSACTION, BATCH, or other operation types that include entry-level requests.
+     *               a TRANSACTION, BATCH, or other operation types that include entry-level requests.
      * @return a list of EntryIntent objects encapsulating the action, resource metadata, and
      * positional/contextual information for each entry in the provided bundle.
      */

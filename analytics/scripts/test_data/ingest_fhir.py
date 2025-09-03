@@ -1,6 +1,7 @@
-import requests
 import json
 import os
+
+import requests
 
 # API Endpoint for FHIR Bundle ingestion
 FHIR_API_URL = os.getenv("API_FHIR_URL", "http://localhost:8080/v1/message")

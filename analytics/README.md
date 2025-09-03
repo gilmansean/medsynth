@@ -1,21 +1,27 @@
 # MedSynth Analytics Module (Under Construction)
 
 **Status**: 🚧 *Under Construction*  
-The MedSynth analytics module is currently in its **early design and development phase**. This module will serve as the analytics and reporting engine for the MedSynth platform, providing insights and statistical summaries of the synthetic FHIR data processed by the backend.
+The MedSynth analytics module is currently in its **early design and development phase**. This module will serve as the
+analytics and reporting engine for the MedSynth platform, providing insights and statistical summaries of the synthetic
+FHIR data processed by the backend.
 
 ---
 
 ## Overview
 
-The analytics module will be a standalone system implemented in **Python**. It is designed to compute a variety of metrics and insights from the synthetic healthcare data, which includes generating reports, summarizing statistics, and identifying trends.
+The analytics module will be a standalone system implemented in **Python**. It is designed to compute a variety of
+metrics and insights from the synthetic healthcare data, which includes generating reports, summarizing statistics, and
+identifying trends.
 
-The module will also support integration with the backend API, providing analytics results in JSON or CSV formats, to be consumed by either the frontend or external tools.
+The module will also support integration with the backend API, providing analytics results in JSON or CSV formats, to be
+consumed by either the frontend or external tools.
 
 ---
 
 ## Planned Features
 
 The primary goals of this module include:
+
 - **Data Analytics**:
     - Compute age and gender distributions.
     - Track the frequency of health conditions across the dataset.
@@ -34,24 +40,26 @@ The primary goals of this module include:
 
 The analytics module will leverage Python libraries that enable effective data processing and analysis:
 
-| Feature                        | Technology/Libraries         |
-|--------------------------------|------------------------------|
-| Data Manipulation              | Pandas                      |
-| Statistical Analysis           | NumPy                       |
-| Data Visualization             | Matplotlib, Seaborn (future)|
-| File Export (JSON/CSV)         | Python Standard Libraries    |
-| CLI Implementation (Optional)  | argparse or click           |
-| Integration with Backend/API   | HTTP Client (e.g., requests)|
+| Feature                       | Technology/Libraries         |
+|-------------------------------|------------------------------|
+| Data Manipulation             | Pandas                       |
+| Statistical Analysis          | NumPy                        |
+| Data Visualization            | Matplotlib, Seaborn (future) |
+| File Export (JSON/CSV)        | Python Standard Libraries    |
+| CLI Implementation (Optional) | argparse or click            |
+| Integration with Backend/API  | HTTP Client (e.g., requests) |
 
 ---
 
 ## Installation and Setup (Projected)
 
-The following setup reflects the anticipated process for using the analytics module once it is implemented. This is subject to change as development progresses.
+The following setup reflects the anticipated process for using the analytics module once it is implemented. This is
+subject to change as development progresses.
 
 ### Prerequisites
 
 Ensure you have the following installed:
+
 - **Python 3.9+**
 - **Pip** for dependency management
 - A virtual environment tool such as `venv` (optional but recommended)
@@ -80,14 +88,17 @@ Ensure you have the following installed:
    python run_analytics.py
    ```
 
-5. The script will generate output data in JSON or CSV format and display results in the console (additional outputs are planned for future development).
+5. The script will generate output data in JSON or CSV format and display results in the console (additional outputs are
+   planned for future development).
 
 ---
 
 ## Development Status and Roadmap
 
 ### Current Status
-The analytics module is still in **early design and development phases**. The core functionality (e.g., metrics computation and report generation) is yet to be implemented, and basic scaffolding and dependency setup are in progress.
+
+The analytics module is still in **early design and development phases**. The core functionality (e.g., metrics
+computation and report generation) is yet to be implemented, and basic scaffolding and dependency setup are in progress.
 
 ### Roadmap
 
@@ -112,6 +123,7 @@ The analytics module is still in **early design and development phases**. The co
 ## Planned Folder Structure
 
 The analytics module's file organization is expected to be as follows:
+
 ```aiignore
 analytics/
 ├── __init__.py                # Marks the folder as a Python package
@@ -138,11 +150,14 @@ analytics/
     ├── visualizations.py      # Optional: Visualization helper functions (e.g., for plots)
     └── api_client.py          # API client wrapper for backend communication
 ```
+
 ## Scripts
 
-This project includes several Python scripts for generating, processing, analyzing, and visualizing patient data. Below is a list of all available scripts, their purposes, and example usage.
+This project includes several Python scripts for generating, processing, analyzing, and visualizing patient data. Below
+is a list of all available scripts, their purposes, and example usage.
 
 ### 1. `generate_patients.py`
+
 - **Purpose**: Generates example patient data for testing and analysis.
 - **Example Usage**:
   ```bash
@@ -153,16 +168,20 @@ This project includes several Python scripts for generating, processing, analyzi
 ---
 
 ### 2. `ingest_fhir.py`
-- **Purpose**: Parses and ingests patient data from FHIR (Fast Healthcare Interoperability Resources) JSON files into a structured format for further processing.
+
+- **Purpose**: Parses and ingests patient data from FHIR (Fast Healthcare Interoperability Resources) JSON files into a
+  structured format for further processing.
 - **Example Usage**:
   ```bash
   python analytics/scripts/test_data/ingest_fhir.py --input data/fhir_bundle.json --output data/processed_patients.json
   ```
-    - Reads in `data/fhir_bundle.json`, processes its content, and outputs a cleaned dataset to `data/processed_patients.json`.
+    - Reads in `data/fhir_bundle.json`, processes its content, and outputs a cleaned dataset to
+      `data/processed_patients.json`.
 
 ---
 
 ### 3. `ingest_hl7.py`
+
 - **Purpose**: Ingests and processes patient data in HL7 (Health Level 7) message format.
 - **Example Usage**:
   ```bash
@@ -173,6 +192,7 @@ This project includes several Python scripts for generating, processing, analyzi
 ---
 
 ### 4. `simulate_load.py`
+
 - **Purpose**: Simulates system loading with patient data or other workloads for performance benchmarking or validation.
 - **Example Usage**:
   ```bash
@@ -183,6 +203,7 @@ This project includes several Python scripts for generating, processing, analyzi
 ---
 
 ### 5. `fetch_patients.py`
+
 - **Purpose**: Fetches patient data from a live or test database by connecting to the specified database URL.
 - **Example Usage**:
   ```bash
@@ -197,6 +218,7 @@ This project includes several Python scripts for generating, processing, analyzi
 These scripts provide reusable functionalities that can also be integrated programmatically into custom workflows:
 
 ### 6. `api_client.py`
+
 - **Purpose**: A reusable client for interacting with external APIs like healthcare servers or analytics services.
 - **Example**:
   ```python
@@ -210,6 +232,7 @@ These scripts provide reusable functionalities that can also be integrated progr
 ---
 
 ### 7. `data_processing.py`
+
 - **Purpose**: Handles analysis and transformation of patient data, such as calculating statistics and demographics.
 - **Example**:
   ```python
@@ -223,6 +246,7 @@ These scripts provide reusable functionalities that can also be integrated progr
 ---
 
 ### 8. `exporters.py`
+
 - **Purpose**: Exports processed analytics results into formats such as CSV or JSON.
 - **Example**:
   ```python
@@ -235,7 +259,9 @@ These scripts provide reusable functionalities that can also be integrated progr
 ---
 
 ### 9. `visualizations.py`
-- **Purpose**: Provides functionality to generate charts and visuals, such as histograms, pie charts, and bar charts for analytical insights.
+
+- **Purpose**: Provides functionality to generate charts and visuals, such as histograms, pie charts, and bar charts for
+  analytical insights.
 - **Example**:
   ```python
   from core.visualizations import DataVisualization

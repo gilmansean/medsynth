@@ -124,7 +124,8 @@ tasks.named('build') {
 tasks.javadoc {
     options.encoding = 'UTF-8'     // Set encoding to UTF-8 to avoid character issues
     options.charSet = 'UTF-8'      // Ensure the character set is UTF-8
-    options.links("https://docs.oracle.com/en/java/javase/17/docs/api/") // Link to external Javadocs (e.g., Java Standard API)
+    options.links("https://docs.oracle.com/en/java/javase/17/docs/api/")
+    // Link to external Javadocs (e.g., Java Standard API)
 
     // Include private and protected methods if you want a more detailed Javadoc
     options.memberLevel = JavadocMemberLevel.PRIVATE

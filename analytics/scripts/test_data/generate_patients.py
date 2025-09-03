@@ -1,7 +1,8 @@
+import os
+import random
+
 import requests
 from faker import Faker
-import random
-import os
 
 # API Base URL
 API_URL = os.getenv("API_BASE_URL", "http://localhost:8080/v1/patients")

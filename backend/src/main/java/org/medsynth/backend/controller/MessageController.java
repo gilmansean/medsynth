@@ -42,9 +42,9 @@ public class MessageController {
      *
      * @param request The HTTP request containing the FHIR bundle to be processed.
      * @return A ResponseEntity containing a success or error message, including HTTP status codes:
-     *         201 - if the FHIR bundle is uploaded successfully,
-     *         400 - if there is a bad request due to invalid input,
-     *         500 - if an internal server error occurs.
+     * 201 - if the FHIR bundle is uploaded successfully,
+     * 400 - if there is a bad request due to invalid input,
+     * 500 - if an internal server error occurs.
      */
     @PostMapping(consumes = "application/fhir+json")
     @Operation(

@@ -108,7 +108,7 @@ public class BundlePlanner {
 
         boolean hasSignature = bundle.hasSignature();
 
-        log.debug("Bundle intent resolved: type={}, atomic={}, identifier={}, assembledAt={}, event={}",type,atomic,identifier,assembledAt,event);
+        log.debug("Bundle intent resolved: type={}, atomic={}, identifier={}, assembledAt={}, event={}", type, atomic, identifier, assembledAt, event);
         return new BundleIntent(type, atomic, identifier, assembledAt, event, profiles, hasSignature);
     }
 

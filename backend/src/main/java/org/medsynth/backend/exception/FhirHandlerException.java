@@ -27,7 +27,7 @@ public class FhirHandlerException extends FhirProcessingException {
      * Constructs a new {@code FhirHandlerException} with the specified detail message and cause.
      *
      * @param message The detail message.
-     * @param cause The cause, saved for later retrieval by {@link #getCause()}.
+     * @param cause   The cause, saved for later retrieval by {@link #getCause()}.
      */
     public FhirHandlerException(String message, Throwable cause) {
         super(message, cause);

@@ -1,7 +1,7 @@
-import json
 import csv
+import json
+
 from tabulate import tabulate
-import os
 
 
 class DataExporter:

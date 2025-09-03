@@ -1,8 +1,9 @@
-import requests
+import os
 import threading
 import time
-import os
 from typing import Callable
+
+import requests
 
 # Base API URL
 BASE_URL = os.getenv("API_BASE_URL", "http://localhost:8080")

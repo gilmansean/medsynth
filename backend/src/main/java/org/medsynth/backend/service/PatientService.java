@@ -1,8 +1,8 @@
 package org.medsynth.backend.service;
 
 import io.micrometer.core.annotation.Counted;
-import lombok.extern.slf4j.Slf4j;
 import io.micrometer.core.annotation.Timed;
+import lombok.extern.slf4j.Slf4j;
 import org.medsynth.backend.domain.Patient;
 import org.medsynth.backend.exception.MedSynthException;
 import org.medsynth.backend.repository.DataRepository;

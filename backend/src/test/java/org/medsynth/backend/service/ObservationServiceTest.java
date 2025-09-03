@@ -3,8 +3,6 @@ package org.medsynth.backend.service;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.medsynth.backend.domain.Observation;
-import org.medsynth.backend.exception.FhirHandlerException;
-import org.medsynth.backend.exception.FhirProcessingException;
 import org.medsynth.backend.exception.MedSynthException;
 import org.medsynth.backend.repository.DataRepository;
 import org.medsynth.backend.repository.RepositoryProvider;

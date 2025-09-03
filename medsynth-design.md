@@ -2,7 +2,9 @@
 
 # **1\. Project Summary**
 
-MedSynth is a modular health data integration system designed to ingest synthetic FHIR data, validate and transform it, and expose standardized RESTful APIs. It includes a React frontend for data visualization and a Python module for analytics. The project is aligned with Zally's RESTful API guidelines for best practices.
+MedSynth is a modular health data integration system designed to ingest synthetic FHIR data, validate and transform it,
+and expose standardized RESTful APIs. It includes a React frontend for data visualization and a Python module for
+analytics. The project is aligned with Zally's RESTful API guidelines for best practices.
 
 # **2\. Goals & Scope**
 
@@ -55,7 +57,8 @@ Outputs: JSON or CSV summary, optionally exposed as API.
 
 # **8\. Security and PHI Considerations**
 
-All data is synthetic from Synthea. No persistence used—data stored only in-memory via abstracted DataStore interface. README will explain non-PHI guarantee and ephemeral design.
+All data is synthetic from Synthea. No persistence used—data stored only in-memory via abstracted DataStore interface.
+README will explain non-PHI guarantee and ephemeral design.
 
 # **9\. Extensibility Plan**
 

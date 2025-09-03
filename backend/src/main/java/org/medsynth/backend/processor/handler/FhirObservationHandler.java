@@ -5,7 +5,6 @@ import io.micrometer.core.annotation.Timed;
 import lombok.extern.slf4j.Slf4j;
 import org.hl7.fhir.r4.model.Observation;
 import org.medsynth.backend.exception.FhirHandlerException;
-import org.medsynth.backend.exception.FhirProcessingException;
 import org.medsynth.backend.exception.MedSynthException;
 import org.medsynth.backend.processor.plan.EntryIntent;
 import org.medsynth.backend.processor.plan.Operation;
@@ -49,7 +48,7 @@ public class FhirObservationHandler implements FhirHandler<Observation> {
      * @return a {@link TransactionEntry} summarizing the operation performed on the Observation resource,
      * including the operation type, initial state, resulting state, and the overall transaction status.
      * @throws FhirHandlerException if any error occurs during processing, such as database access issues
-     *                   or invalid data in the provided resource.
+     *                              or invalid data in the provided resource.
      */
     @Override
     @Timed("medsynth.backend.processor.handler.FhirObservationHandler.apply")

@@ -35,7 +35,7 @@ public class FhirProcessingException extends MedSynthException {
      * Constructs a new {@code FhirProcessingException} with the specified message and cause.
      *
      * @param message The detail message.
-     * @param cause The cause, saved for later retrieval.
+     * @param cause   The cause, saved for later retrieval.
      */
     public FhirProcessingException(String message, Throwable cause) {
         super(message, cause);

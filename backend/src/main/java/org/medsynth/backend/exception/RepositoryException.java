@@ -27,7 +27,7 @@ public class RepositoryException extends MedSynthException {
      * Constructs a new {@code RepositoryException} with the specified detail message and cause.
      *
      * @param message The detail message.
-     * @param cause The cause, saved for later retrieval by {@link #getCause()}.
+     * @param cause   The cause, saved for later retrieval by {@link #getCause()}.
      */
     public RepositoryException(String message, Throwable cause) {
         super(message, cause);

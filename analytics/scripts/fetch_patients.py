@@ -1,5 +1,6 @@
-import requests
 import os
+
+import requests
 
 # Base API URL
 BASE_URL = os.getenv("API_BASE_URL", "http://localhost:8080/v1/patients")

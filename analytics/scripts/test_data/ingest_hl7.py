@@ -1,5 +1,6 @@
-import requests
 import os
+
+import requests
 
 # API Endpoint for HL7 Message ingestion
 HL7_API_URL = os.getenv("API_HL7_URL", "http://localhost:8080/v1/message")
