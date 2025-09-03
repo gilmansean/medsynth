@@ -2,6 +2,8 @@ package org.medsynth.backend.controller;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import io.micrometer.core.annotation.Counted;
+import io.micrometer.core.annotation.Timed;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.media.Content;
@@ -68,6 +70,8 @@ public class PatientsController {
             }
     )
     @GetMapping
+    @Timed(value = "medsynth.patients.list.timed", description = "Time taken to get patients list")
+    @Counted(value = "medsynth.patients.list.count", description = "Number of times patients list endpoint was called")
     public ResponseEntity<PatientsResponseDto> listPatients(
             @RequestParam(defaultValue = "1") int page,
             @RequestParam(defaultValue = "10") int pageSize,
@@ -117,6 +121,8 @@ public class PatientsController {
             }
     )
     @GetMapping("/{patient-id}")
+    @Timed(value = "medsynth.patients.get.timed", description = "Time taken to get patient details")
+    @Counted(value = "medsynth.patients.get.count", description = "Number of times patient details endpoint was called")
     public ResponseEntity<PatientDto> getPatientById(
             @PathVariable("patient-id") String patientId
     ) {
@@ -157,6 +163,8 @@ public class PatientsController {
             }
     )
     @PutMapping(value = "/{patient-id}", consumes = "application/json")
+    @Timed(value = "medsynth.patients.update.timed", description = "Time taken to update patient details")
+    @Counted(value = "medsynth.patients.update.count", description = "Number of times patient details endpoint was called")
     public ResponseEntity<PatientDto> updatePatient(@PathVariable("patient-id") String patientId, HttpServletRequest request) throws JsonProcessingException {
         // Read the raw request InputStream
         CachedBodyHttpServletRequest cachedRequest = (CachedBodyHttpServletRequest) request.getAttribute("cachedBodyRequest");
@@ -204,6 +212,8 @@ public class PatientsController {
             }
     )
     @DeleteMapping("/{patient-id}")
+    @Timed(value = "medsynth.patients.delete.timed", description = "Time taken to delete patient record")
+    @Counted(value = "medsynth.patients.delete.count", description = "Number of times patient delete endpoint was called")
     public ResponseEntity<Void> deletePatient(@PathVariable("patient-id") String patientId) {
         if (patientId == null || patientId.isBlank()) {
             return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(null);

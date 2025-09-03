@@ -2,6 +2,8 @@ package org.medsynth.backend.controller;
 
 import ca.uhn.fhir.context.FhirContext;
 import ca.uhn.fhir.parser.DataFormatException;
+import io.micrometer.core.annotation.Counted;
+import io.micrometer.core.annotation.Timed;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.media.Content;
 import io.swagger.v3.oas.annotations.media.Schema;
@@ -62,6 +64,8 @@ public class MessageController {
                     @ApiResponse(responseCode = "500", description = "Internal server error")
             }
     )
+    @Timed(value = "medsynth.message.upload.timed", description = "Time taken to upload FHIR bundle")
+    @Counted(value = "medsynth.message.upload.count", description = "Number of times FHIR bundle upload endpoint was called")
     public ResponseEntity<String> uploadFhirBundles(HttpServletRequest request) {
         try {
             // Read the raw request InputStream
@@ -118,6 +122,8 @@ public class MessageController {
                     @ApiResponse(responseCode = "500", description = "Internal server error")
             }
     )
+    @Timed(value = "medsynth.message.upload.timed", description = "Time taken to upload HL7 message")
+    @Counted(value = "medsynth.message.upload.count", description = "Number of times HL7 message upload endpoint was called")
     public ResponseEntity<String> uploadHl7Message(HttpServletRequest request) {
         try {
             CachedBodyHttpServletRequest cachedRequest = (CachedBodyHttpServletRequest) request.getAttribute("cachedBodyRequest");

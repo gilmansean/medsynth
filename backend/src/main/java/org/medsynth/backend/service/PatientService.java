@@ -1,6 +1,8 @@
 package org.medsynth.backend.service;
 
+import io.micrometer.core.annotation.Counted;
 import lombok.extern.slf4j.Slf4j;
+import io.micrometer.core.annotation.Timed;
 import org.medsynth.backend.domain.Patient;
 import org.medsynth.backend.exception.MedSynthException;
 import org.medsynth.backend.repository.DataRepository;
@@ -38,6 +40,8 @@ public class PatientService {
      * @param patient the Patient entity to be saved. Must not be null, and must have a unique ID.
      * @throws IllegalArgumentException if the patient is null, has a null ID, or if the ID already exists in the repository.
      */
+    @Timed(value = "patient.service.save.timed", description = "Time taken to save a new patient")
+    @Counted(value = "patient.service.save.counted", description = "Number of times a patient was saved")
     public void savePatient(Patient patient) throws MedSynthException {
         if (patient == null || patient.getId() == null) {
             log.error("Can not save a null patient.");
@@ -59,6 +63,8 @@ public class PatientService {
      * @param patient the Patient entity to be updated. Must not be null and must have an existing ID in the repository.
      * @throws IllegalArgumentException if the patient is null, has a null ID, or if the ID does not exist in the repository.
      */
+    @Timed(value = "patient.service.update.timed", description = "Time taken to update a patient")
+    @Counted(value = "patient.service.update.counted", description = "Number of times a patient was updated")
     public void updatePatient(Patient patient) throws MedSynthException {
         if (patient == null || patient.getId() == null) {
             log.error("Can not save a null patient.");
@@ -78,6 +84,8 @@ public class PatientService {
      * @param id the unique identifier of the Patient to be retrieved. Must not be null.
      * @return the Patient entity associated with the given ID, or null if no Patient is found.
      */
+    @Timed(value = "patient.service.get.timed", description = "Time taken to retrieve a patient by ID")
+    @Counted(value = "patient.service.get.counted", description = "Number of times a patient was retrieved")
     public Patient getPatient(String id) {
         return dataRepository.findById(id);
     }
@@ -87,6 +95,8 @@ public class PatientService {
      *
      * @return a list containing all Patient entities, or an empty list if no patients are found.
      */
+    @Timed(value = "patient.service.list.timed", description = "Time taken to list all patients")
+    @Counted(value = "patient.service.list.counted", description = "Number of times a patient list was retrieved")
     public List<Patient> listPatients() {
         return dataRepository.findAll();
     }
@@ -96,7 +106,10 @@ public class PatientService {
      *
      * @param id the unique identifier of the Patient to be deleted. Must not be null.
      */
+    @Timed(value = "patient.service.delete.timed", description = "Time taken to delete a patient by ID")
+    @Counted(value = "patient.service.delete.counted", description = "Number of times a patient was deleted")
     public void deletePatient(String id) {
         dataRepository.deleteById(id);
     }
+
 }

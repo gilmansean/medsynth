@@ -1,5 +1,7 @@
 package org.medsynth.backend.service;
 
+import io.micrometer.core.annotation.Counted;
+import io.micrometer.core.annotation.Timed;
 import lombok.extern.slf4j.Slf4j;
 import org.medsynth.backend.domain.Observation;
 import org.medsynth.backend.exception.FhirProcessingException;
@@ -33,6 +35,8 @@ public class ObservationService {
      *
      * @param observation The observation to save.
      */
+    @Timed(value = "observation.service.save.timed", description = "Time taken to save a new observation")
+    @Counted(value = "observation.service.save.counted", description = "Number of times an observation was saved")
     public void saveObservation(Observation observation) throws MedSynthException {
         validateObservation(observation);
 
@@ -69,6 +73,8 @@ public class ObservationService {
      *
      * @param observation The observation to update.
      */
+    @Timed(value = "observation.service.update.timed", description = "Time taken to update an observation")
+    @Counted(value = "observation.service.update.counted", description = "Number of times an observation was updated")
     public void updateObservation(Observation observation) throws MedSynthException {
         validateObservation(observation);
 
@@ -90,6 +96,8 @@ public class ObservationService {
      * @param id The ID of the observation to retrieve.
      * @return The Observation if found, or null otherwise.
      */
+    @Timed(value = "observation.service.get.timed", description = "Time taken to retrieve an observation by ID")
+    @Counted(value = "observation.service.get.counted", description = "Number of times an observation was retrieved")
     public Observation findObservationById(String id) {
         Objects.requireNonNull(id, "Observation ID cannot be null.");
         return observationRepository.findById(id);
@@ -100,6 +108,8 @@ public class ObservationService {
      *
      * @param id The ID of the observation to delete.
      */
+    @Timed(value = "observation.service.delete.timed", description = "Time taken to delete an observation by ID")
+    @Counted(value = "observation.service.delete.counted", description = "Number of times an observation was deleted")
     public void deleteObservation(String id) throws MedSynthException {
         Objects.requireNonNull(id, "Observation ID cannot be null.");
 
@@ -119,6 +129,8 @@ public class ObservationService {
      *
      * @return A list of all observations.
      */
+    @Timed(value = "observation.service.list.timed", description = "Time taken to list all observations")
+    @Counted(value = "observation.service.list.counted", description = "Number of times an observation list was retrieved")
     public List<Observation> getAllObservations() {
         return observationRepository.findAll();
     }

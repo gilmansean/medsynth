@@ -1,5 +1,7 @@
 package org.medsynth.backend.controller;
 
+import io.micrometer.core.annotation.Counted;
+import io.micrometer.core.annotation.Timed;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.media.Content;
 import io.swagger.v3.oas.annotations.media.Schema;
@@ -48,6 +50,8 @@ public class StatsController {
             }
     )
     @GetMapping("/summary")
+    @Timed(value = "medsynth.stats.summary.timed", description = "Time taken to get stats summary")
+    @Counted(value = "medsynth.stats.summary.count", description = "Number of times stats summary endpoint was called")
     public StatsSummaryDto getStatsSummary() {
         List<Patient> patients = patientService.listPatients();
         int totalCount = patients.size();

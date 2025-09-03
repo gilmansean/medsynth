@@ -1,5 +1,7 @@
 package org.medsynth.backend.processor.handler;
 
+import io.micrometer.core.annotation.Counted;
+import io.micrometer.core.annotation.Timed;
 import lombok.extern.slf4j.Slf4j;
 import org.hl7.fhir.r4.model.Observation;
 import org.medsynth.backend.exception.FhirHandlerException;
@@ -50,6 +52,8 @@ public class FhirObservationHandler implements FhirHandler<Observation> {
      *                   or invalid data in the provided resource.
      */
     @Override
+    @Timed("medsynth.backend.processor.handler.FhirObservationHandler.apply")
+    @Counted("medsynth.backend.processor.handler.FhirObservationHandler.apply")
     public TransactionEntry<Observation> apply(EntryIntent<Observation> intent) throws FhirHandlerException {
         org.medsynth.backend.domain.Observation observation = org.medsynth.backend.domain.Observation.fromFhir(intent.resource());
         org.medsynth.backend.domain.Observation origionalObservation = null;
@@ -110,6 +114,8 @@ public class FhirObservationHandler implements FhirHandler<Observation> {
      * @throws FhirHandlerException if an exception occurs during the rollback operation.
      */
     @Override
+    @Timed("medsynth.backend.processor.handler.FhirObservationHandler.rollback")
+    @Counted("medsynth.backend.processor.handler.FhirObservationHandler.rollback")
     public void rollback(TransactionEntry<Observation> step) throws FhirHandlerException {
 
         try {

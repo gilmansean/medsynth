@@ -1,5 +1,7 @@
 package org.medsynth.backend.processor.plan;
 
+import io.micrometer.core.annotation.Counted;
+import io.micrometer.core.annotation.Timed;
 import lombok.extern.slf4j.Slf4j;
 import org.hl7.fhir.r4.model.Bundle;
 import org.hl7.fhir.r4.model.Coding;
@@ -54,6 +56,8 @@ public class BundlePlanner {
      * a list of EntryIntent objects representing the intents for the
      * individual entries in the bundle.
      */
+    @Timed("medsynth.backend.processor.plan.BundlePlanner.plan.timed")
+    @Counted("medsynth.backend.processor.plan.BundlePlanner.plan.counted")
     public IngestionPlan plan(Bundle bundle) {
         log.debug("Planning ingestion plan for bundle {}", bundle.getIdElement().getIdPart());
         BundleIntent bundleIntent = resolveBundleIntent(bundle);

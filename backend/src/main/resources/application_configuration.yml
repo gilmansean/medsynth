@@ -7,6 +7,22 @@ spring:
       enabled: true
       force: true
 
+management:
+  endpoints:
+    web:
+      exposure:
+        include: prometheus, metrics
+  endpoint:
+    health:
+      show-details: always
+  metrics:
+    export:
+      prometheus:
+        enabled: true
+  health:
+    diskspace:
+      threshold: 10MB
+
 medsynth:
   repository:
     type: inmemory

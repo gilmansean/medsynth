@@ -2,6 +2,8 @@ package org.medsynth.backend.processor;
 
 import ca.uhn.fhir.context.FhirContext;
 import io.github.linuxforhealth.hl7.HL7ToFHIRConverter;
+import io.micrometer.core.annotation.Counted;
+import io.micrometer.core.annotation.Timed;
 import lombok.extern.slf4j.Slf4j;
 import org.hl7.fhir.r4.model.Bundle;
 import org.hl7.fhir.r4.model.Resource;
@@ -55,6 +57,8 @@ public class MessageProcessor {
      * @param hl7Message the HL7 message to be transformed into a FHIR Bundle and processed
      * @throws MedSynthException if an error occurs during HL7 to FHIR conversion or processing the FHIR Bundle
      */
+    @Timed("medsynth.backend.processor.MessageProcessor.process.hl7message.timed")
+    @Counted("medsynth.backend.processor.MessageProcessor.process.hl7message.count")
     public void process(String hl7Message) throws MedSynthException {
         HL7ToFHIRConverter converter = new HL7ToFHIRConverter();
         String fhirJson = converter.convert(hl7Message);
@@ -70,6 +74,8 @@ public class MessageProcessor {
      * @param bundle the bundle to be processed
      * @throws MedSynthException if an error occurs during bundle processing
      */
+    @Timed("medsynth.backend.processor.MessageProcessor.process.bundle.timed")
+    @Counted("medsynth.backend.processor.MessageProcessor.process.bundle.count")
     public void process(Bundle bundle) throws MedSynthException {
         IngestionPlan plan = bundlePlanner.plan(bundle);
         if (plan.bundle().atomic()) {

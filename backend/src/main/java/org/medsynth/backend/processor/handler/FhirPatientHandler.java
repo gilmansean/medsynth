@@ -1,5 +1,7 @@
 package org.medsynth.backend.processor.handler;
 
+import io.micrometer.core.annotation.Counted;
+import io.micrometer.core.annotation.Timed;
 import lombok.extern.slf4j.Slf4j;
 import org.hl7.fhir.r4.model.Patient;
 import org.medsynth.backend.exception.FhirHandlerException;
@@ -64,6 +66,8 @@ public class FhirPatientHandler implements FhirHandler<Patient> {
      * @throws FhirHandlerException if an error occurs during the operation
      */
     @Override
+    @Timed("medsynth.backend.processor.handler.FhirPatientHandler.apply")
+    @Counted("medsynth.backend.processor.handler.FhirPatientHandler.apply")
     public TransactionEntry<Patient> apply(EntryIntent<Patient> intent) throws FhirHandlerException {
         if (intent == null) {
             throw new IllegalArgumentException("EntryIntent cannot be null");
@@ -126,6 +130,8 @@ public class FhirPatientHandler implements FhirHandler<Patient> {
      * @throws FhirHandlerException If an error occurs while performing the rollback operation.
      */
     @Override
+    @Timed("medsynth.backend.processor.handler.FhirPatientHandler.rollback")
+    @Counted("medsynth.backend.processor.handler.FhirPatientHandler.rollback")
     public void rollback(TransactionEntry<Patient> step) throws FhirHandlerException {
         if (step == null) {
             throw new IllegalArgumentException("TransactionEntry cannot be null");
