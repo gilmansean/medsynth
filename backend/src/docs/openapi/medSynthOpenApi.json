@@ -166,91 +166,6 @@
         }
       }
     },
-    "/v1/message": {
-      "post": {
-        "tags": [
-          "message-controller"
-        ],
-        "summary": "Upload FHIR bundles",
-        "description": "Ingest a FHIR bundle into the system. The bundle must follow FHIR standards.",
-        "operationId": "uploadHl7Message",
-        "requestBody": {
-          "description": "FHIR bundle to be ingested.",
-          "content": {
-            "text/plain": {
-              "schema": {
-                "type": "string"
-              }
-            }
-          },
-          "required": true
-        },
-        "responses": {
-          "201": {
-            "description": "FHIR bundle uploaded successfully",
-            "content": {
-              "*/*": {
-                "schema": {
-                  "type": "string"
-                }
-              }
-            }
-          },
-          "400": {
-            "description": "Bad request due to invalid input",
-            "content": {
-              "*/*": {
-                "schema": {
-                  "type": "string"
-                }
-              }
-            }
-          },
-          "500": {
-            "description": "Internal server error",
-            "content": {
-              "*/*": {
-                "schema": {
-                  "type": "string"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/v1/stats/summary": {
-      "get": {
-        "tags": [
-          "stats-controller"
-        ],
-        "summary": "Get summary statistics",
-        "description": "Retrieve a summary of statistics about the patients, including total count, average age, and gender distribution.",
-        "operationId": "getStatsSummary",
-        "responses": {
-          "200": {
-            "description": "Successful response with summary statistics",
-            "content": {
-              "*/*": {
-                "schema": {
-                  "$ref": "#/components/schemas/StatsSummaryDto"
-                }
-              }
-            }
-          },
-          "500": {
-            "description": "Internal server error",
-            "content": {
-              "*/*": {
-                "schema": {
-                  "$ref": "#/components/schemas/StatsSummaryDto"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
     "/v1/patients": {
       "get": {
         "tags": [
@@ -330,6 +245,109 @@
               "*/*": {
                 "schema": {
                   "$ref": "#/components/schemas/PatientsResponseDto"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "patients-controller"
+        ],
+        "operationId": "createPatient",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/PatientDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/message": {
+      "post": {
+        "tags": [
+          "message-controller"
+        ],
+        "summary": "Upload FHIR bundles",
+        "description": "Ingest a FHIR bundle into the system. The bundle must follow FHIR standards.",
+        "operationId": "uploadHl7Message",
+        "requestBody": {
+          "description": "FHIR bundle to be ingested.",
+          "content": {
+            "text/plain": {
+              "schema": {
+                "type": "string"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "FHIR bundle uploaded successfully",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad request due to invalid input",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/stats/summary": {
+      "get": {
+        "tags": [
+          "stats-controller"
+        ],
+        "summary": "Get summary statistics",
+        "description": "Retrieve a summary of statistics about the patients, including total count, average age, and gender distribution.",
+        "operationId": "getStatsSummary",
+        "responses": {
+          "200": {
+            "description": "Successful response with summary statistics",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/StatsSummaryDto"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/StatsSummaryDto"
                 }
               }
             }

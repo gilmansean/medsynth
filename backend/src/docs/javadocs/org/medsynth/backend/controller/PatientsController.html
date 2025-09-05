@@ -88,9 +88,13 @@ loadScripts(document, 'script');</script>
                     <li><a href="#listPatients(int,int,java.lang.Integer,java.lang.String)" tabindex="0">listPatients(int,
                         int, Integer, String)</a></li>
                     <li><a href="#getPatientById(java.lang.String)" tabindex="0">getPatientById(String)</a></li>
+                    <li><a href="#createPatient(jakarta.servlet.http.HttpServletRequest)" tabindex="0">createPatient(HttpServletRequest)</a>
+                    </li>
                     <li><a href="#updatePatient(java.lang.String,jakarta.servlet.http.HttpServletRequest)" tabindex="0">updatePatient(String,
                         HttpServletRequest)</a></li>
                     <li><a href="#deletePatient(java.lang.String)" tabindex="0">deletePatient(String)</a></li>
+                    <li><a href="#parseHttpRequest(jakarta.servlet.http.HttpServletRequest)" tabindex="0">parseHttpRequest(HttpServletRequest)</a>
+                    </li>
                 </ol>
             </li>
         </ol>
@@ -193,39 +197,52 @@ loadScripts(document, 'script');</script>
                                     <div class="table-header col-last">Description</div>
                                     <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
                                         <code>org.springframework.http.ResponseEntity
+                                            <wbr>&lt;<a href="../dto/PatientDto.html"
+                                                        title="class in org.medsynth.backend.dto">PatientDto</a>&gt;</code>
+                                    </div>
+                                    <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+                                        <code><a class="member-name-link"
+                                                 href="#createPatient(jakarta.servlet.http.HttpServletRequest)">createPatient</a>
+                                            <wbr>
+                                            (jakarta.servlet.http.HttpServletRequest&nbsp;request)</code></div>
+                                    <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+                                        <div class="block">Handles the creation of a new patient.</div>
+                                    </div>
+                                    <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+                                        <code>org.springframework.http.ResponseEntity
                                             <wbr>&lt;<a
                                                     class="external-link"
                                                     href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Void.html"
                                                     title="class or interface in java.lang">Void</a>&gt;</code></div>
-                                    <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+                                    <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
                                         <code><a class="member-name-link" href="#deletePatient(java.lang.String)">deletePatient</a>
                                             <wbr>
                                             (<a class="external-link"
                                                 href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang">String</a>&nbsp;patientId)</code>
                                     </div>
-                                    <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+                                    <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
                                         <div class="block">Delete Patient endpoint.</div>
                                     </div>
-                                    <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+                                    <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
                                         <code>org.springframework.http.ResponseEntity
                                             <wbr>&lt;<a href="../dto/PatientDto.html"
                                                         title="class in org.medsynth.backend.dto">PatientDto</a>&gt;</code>
                                     </div>
-                                    <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+                                    <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
                                         <code><a class="member-name-link" href="#getPatientById(java.lang.String)">getPatientById</a>
                                             <wbr>
                                             (<a class="external-link"
                                                 href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang">String</a>&nbsp;patientId)</code>
                                     </div>
-                                    <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+                                    <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
                                         <div class="block">Get Patient Details by ID endpoint.</div>
                                     </div>
-                                    <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+                                    <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
                                         <code>org.springframework.http.ResponseEntity
                                             <wbr>&lt;<a href="../dto/PatientsResponseDto.html"
                                                         title="class in org.medsynth.backend.dto">PatientsResponseDto</a>&gt;</code>
                                     </div>
-                                    <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+                                    <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
                                         <code><a class="member-name-link"
                                                  href="#listPatients(int,int,java.lang.Integer,java.lang.String)">listPatients</a>
                                             <wbr>
@@ -236,8 +253,20 @@ loadScripts(document, 'script');</script>
                                             <a class="external-link"
                                                href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang">String</a>&nbsp;gender)</code>
                                     </div>
-                                    <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+                                    <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
                                         <div class="block">List Patients endpoint.</div>
+                                    </div>
+                                    <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+                                        <code>private <a href="../dto/PatientDto.html"
+                                                         title="class in org.medsynth.backend.dto">PatientDto</a></code>
+                                    </div>
+                                    <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+                                        <code><a class="member-name-link"
+                                                 href="#parseHttpRequest(jakarta.servlet.http.HttpServletRequest)">parseHttpRequest</a>
+                                            <wbr>
+                                            (jakarta.servlet.http.HttpServletRequest&nbsp;request)</code></div>
+                                    <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+                                        &nbsp;
                                     </div>
                                     <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
                                         <code>org.springframework.http.ResponseEntity
@@ -379,6 +408,41 @@ loadScripts(document, 'script');</script>
                                 </section>
                             </li>
                             <li>
+                                <section class="detail" id="createPatient(jakarta.servlet.http.HttpServletRequest)">
+                                    <h3>createPatient</h3>
+                                    <div class="horizontal-scroll">
+                                        <div class="member-signature"><span class="annotations">@PostMapping(consumes="application/json")
+</span><span class="modifiers">public</span>&nbsp;<span
+                                                class="return-type">org.springframework.http.ResponseEntity&lt;<a
+                                                href="../dto/PatientDto.html" title="class in org.medsynth.backend.dto">PatientDto</a>&gt;</span>&nbsp;<span
+                                                class="element-name">createPatient</span>
+                                            <wbr>
+                                            <span class="parameters">(jakarta.servlet.http.HttpServletRequest&nbsp;request)</span>
+                                            throws <span class="exceptions">com.fasterxml.jackson.core.JsonProcessingException</span>
+                                        </div>
+                                        <div class="block">Handles the creation of a new patient. This method consumes a
+                                            JSON payload
+                                            containing patient details and saves the new patient if the data is valid.
+                                            Appropriate HTTP status codes are returned based on the outcome.
+                                        </div>
+                                        <dl class="notes">
+                                            <dt>Parameters:</dt>
+                                            <dd><code>request</code> - the HttpServletRequest containing patient details
+                                                in the request body
+                                            </dd>
+                                            <dt>Returns:</dt>
+                                            <dd>a ResponseEntity containing the created PatientDto object if successful,
+                                                or null if there are errors in processing
+                                            </dd>
+                                            <dt>Throws:</dt>
+                                            <dd><code>com.fasterxml.jackson.core.JsonProcessingException</code> - if
+                                                there is an error during JSON parsing of the request payload
+                                            </dd>
+                                        </dl>
+                                    </div>
+                                </section>
+                            </li>
+                            <li>
                                 <section class="detail"
                                          id="updatePatient(java.lang.String,jakarta.servlet.http.HttpServletRequest)">
                                     <h3>updatePatient</h3>
@@ -419,6 +483,30 @@ loadScripts(document, 'script');</script>
  <a class="external-link"
     href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang">String</a>&nbsp;patientId)</span></div>
                                         <div class="block">Delete Patient endpoint.</div>
+                                    </div>
+                                </section>
+                            </li>
+                            <li>
+                                <section class="detail" id="parseHttpRequest(jakarta.servlet.http.HttpServletRequest)">
+                                    <h3>parseHttpRequest</h3>
+                                    <div class="horizontal-scroll">
+                                        <div class="member-signature"><span class="modifiers">private</span>&nbsp;<span
+                                                class="return-type"><a href="../dto/PatientDto.html"
+                                                                       title="class in org.medsynth.backend.dto">PatientDto</a></span>&nbsp;<span
+                                                class="element-name">parseHttpRequest</span>
+                                            <wbr>
+                                            <span class="parameters">(jakarta.servlet.http.HttpServletRequest&nbsp;request)</span>
+                                            throws <span class="exceptions"><a
+                                                    href="../exception/MedSynthException.html"
+                                                    title="class in org.medsynth.backend.exception">MedSynthException</a>,
+com.fasterxml.jackson.core.JsonProcessingException</span></div>
+                                        <dl class="notes">
+                                            <dt>Throws:</dt>
+                                            <dd><code><a href="../exception/MedSynthException.html"
+                                                         title="class in org.medsynth.backend.exception">MedSynthException</a></code>
+                                            </dd>
+                                            <dd><code>com.fasterxml.jackson.core.JsonProcessingException</code></dd>
+                                        </dl>
                                     </div>
                                 </section>
                             </li>

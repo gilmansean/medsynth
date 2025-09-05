@@ -20,7 +20,7 @@ public class Patient extends DataObject {
     private String id;
     private String firstName;
     private String lastName;
-    private int age;
+    private Integer age;
     private String gender;
 
     public static Patient fromDto(PatientDto dto) {

@@ -69,9 +69,9 @@ jacocoTestReport {
                     classDirectories.files.collect {
                         // Exclude packages or specific classes
                         fileTree(dir: it, exclude: [
-                                'org/medsynth/backend/dto/**',       // Exclude everything in the `dto` package
-                                'org/medsynth/backend/domain/**',  // Exclude everything in the `entities` package
-                                'org/medsynth/backend/repository/DataObject.class',  // Exclude everything in the `entities` package
+                                'org/medsynth/backend/dto/**',
+                                'org/medsynth/backend/exception/**',
+                                'org/medsynth/backend/repository/DataObject.class',
                         ])
                     }
             )

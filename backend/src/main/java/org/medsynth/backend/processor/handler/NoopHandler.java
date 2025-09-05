@@ -57,6 +57,11 @@ public final class NoopHandler implements FhirHandler<Resource> {
     @Override
     public void rollback(TransactionEntry<Resource> step) throws FhirHandlerException {
         //Do nothing for noop, nothing was done in the first place.
+        if (warn) {
+            log.warn("Dropping unhandled rollback for resource type={} index={} fullUrl={} action={}",
+                    step.beforeSnapshot().getResourceType(), step.beforeSnapshot().getIdElement().getIdPart(),
+                    step.beforeSnapshot().getIdElement().getBaseUrl(), step.operation());
+        }
     }
 
     @Override

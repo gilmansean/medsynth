@@ -7,6 +7,7 @@ import org.medsynth.backend.exception.MedSynthException;
 import org.medsynth.backend.repository.DataRepository;
 import org.medsynth.backend.repository.RepositoryProvider;
 import org.medsynth.backend.repository.inmemory.InMemoryRepositoryProvider;
+import org.mockito.Mockito;
 import org.mockito.junit.jupiter.MockitoExtension;
 
 import java.util.List;
@@ -14,6 +15,8 @@ import java.util.Random;
 import java.util.UUID;
 
 import static org.junit.jupiter.api.Assertions.*;
+import static org.mockito.Mockito.times;
+import static org.mockito.Mockito.verify;
 
 @ExtendWith(MockitoExtension.class)
 public class PatientServiceTest {
@@ -21,6 +24,19 @@ public class PatientServiceTest {
     private final RepositoryProvider repositoryProvider = new InMemoryRepositoryProvider();
     private final DataRepository<Patient> dataRepository = repositoryProvider.getRepository(Patient.class);
     private final PatientService patientService = new PatientService(repositoryProvider);
+
+    @Test
+    void constructor_throwsWhenRepositoryProviderReturnsNull() {
+        // Arrange: mock provider to return null for Patient repository
+        RepositoryProvider provider = Mockito.mock(RepositoryProvider.class);
+        Mockito.when(provider.getRepository(Patient.class)).thenReturn(null);
+
+        // Act & Assert: constructor should throw IllegalArgumentException
+        assertThrows(IllegalArgumentException.class, () -> new PatientService(provider));
+
+        // Verify interaction
+        verify(provider, times(1)).getRepository(Patient.class);
+    }
 
     @Test
     void testSavePatient_Success() throws MedSynthException {

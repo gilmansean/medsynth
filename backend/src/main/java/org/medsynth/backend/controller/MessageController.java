@@ -125,31 +125,24 @@ public class MessageController {
     @Timed(value = "medsynth.message.upload.timed", description = "Time taken to upload HL7 message")
     @Counted(value = "medsynth.message.upload.count", description = "Number of times HL7 message upload endpoint was called")
     public ResponseEntity<String> uploadHl7Message(HttpServletRequest request) {
-        try {
-            CachedBodyHttpServletRequest cachedRequest = (CachedBodyHttpServletRequest) request.getAttribute("cachedBodyRequest");
-            if (cachedRequest == null) {
-                return ResponseEntity.status(HttpStatus.BAD_REQUEST).body("Request body could not be read.");
-            }
 
-            String hl7Message = cachedRequest.getCachedBody();
-            // Validate the HL7 message
-            if (hl7Message == null || hl7Message.isBlank()) {
-                log.error("Invalid HL7 message provided.");
-                return ResponseEntity.status(HttpStatus.BAD_REQUEST).body("Invalid HL7 message provided.");
-            }
+        CachedBodyHttpServletRequest cachedRequest = (CachedBodyHttpServletRequest) request.getAttribute("cachedBodyRequest");
+        if (cachedRequest == null) {
+            return ResponseEntity.status(HttpStatus.BAD_REQUEST).body("Request body could not be read.");
+        }
 
-            // Process the HL7 message
-            try {
-                messageProcessor.process(hl7Message);
-            } catch (Exception e) {
-                return ResponseEntity.status(HttpStatus.BAD_REQUEST).body("Invalid HL7 message provided.");
-            }
-        } catch (DataFormatException e) {
-            log.error("Error parsing HL7 message: {}", e.getMessage());
+        String hl7Message = cachedRequest.getCachedBody();
+        // Validate the HL7 message
+        if (hl7Message == null || hl7Message.isBlank()) {
+            log.error("Invalid HL7 message provided.");
             return ResponseEntity.status(HttpStatus.BAD_REQUEST).body("Invalid HL7 message provided.");
+        }
+
+        // Process the HL7 message
+        try {
+            messageProcessor.process(hl7Message);
         } catch (Exception e) {
-            log.error("Error processing HL7 message: {}", e.getMessage());
-            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body("Internal Server Error.");
+            return ResponseEntity.status(HttpStatus.BAD_REQUEST).body("Invalid HL7 message provided.");
         }
 
         return ResponseEntity.status(HttpStatus.CREATED).body("HL7 message uploaded successfully.");

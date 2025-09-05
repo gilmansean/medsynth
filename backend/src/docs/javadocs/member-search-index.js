@@ -154,6 +154,11 @@ memberSearchIndex = [{
     "c": "Operation",
     "l": "CREATE"
 }, {
+    "p": "org.medsynth.backend.controller",
+    "c": "PatientsController",
+    "l": "createPatient(HttpServletRequest)",
+    "u": "createPatient(jakarta.servlet.http.HttpServletRequest)"
+}, {
     "p": "org.medsynth.backend.repository",
     "c": "DataObject",
     "l": "DataObject()",
@@ -806,6 +811,11 @@ memberSearchIndex = [{
     "p": "org.medsynth.backend.dto",
     "c": "PatientsResponseDto",
     "l": "pageSize()"
+}, {
+    "p": "org.medsynth.backend.controller",
+    "c": "PatientsController",
+    "l": "parseHttpRequest(HttpServletRequest)",
+    "u": "parseHttpRequest(jakarta.servlet.http.HttpServletRequest)"
 }, {
     "p": "org.medsynth.backend.domain",
     "c": "Patient",

@@ -1,17 +1,22 @@
 package org.medsynth.backend.controller;
 
+import jakarta.servlet.http.HttpServletRequest;
 import org.hl7.fhir.r4.model.Bundle;
 import org.junit.jupiter.api.Test;
 import org.medsynth.backend.TestUtils;
 import org.medsynth.backend.exception.MedSynthException;
 import org.medsynth.backend.processor.MessageProcessor;
+import org.medsynth.backend.servlet.http.CachedBodyHttpServletRequest;
 import org.mockito.Mockito;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
 import org.springframework.http.MediaType;
+import org.springframework.http.ResponseEntity;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.mockito.Mockito.when;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
@@ -163,4 +168,69 @@ public class MessageControllerTest {
                 .andExpect(status().isInternalServerError())
                 .andExpect(content().string("Internal Server Error."));
     }
+
+    @Test
+    void testUploadFhirBundle_CachedAttributeMissing_BadRequest() {
+        // Arrange: Direct call with missing "cachedBodyRequest" attribute
+        MessageController controller = new MessageController(messageProcessor);
+        HttpServletRequest request = Mockito.mock(HttpServletRequest.class);
+        when(request.getAttribute("cachedBodyRequest")).thenReturn(null);
+
+        // Act
+        ResponseEntity<String> response = controller.uploadFhirBundles(request);
+
+        // Assert
+        assertEquals(400, response.getStatusCodeValue());
+        assertEquals("Request body could not be read.", response.getBody());
+    }
+
+    @Test
+    void testUploadFhirBundle_EmptyEntries_BadRequest() {
+        // Arrange: Cached request present but bundle has empty entries -> 400
+        MessageController controller = new MessageController(messageProcessor);
+        HttpServletRequest request = Mockito.mock(HttpServletRequest.class);
+        CachedBodyHttpServletRequest cached = Mockito.mock(CachedBodyHttpServletRequest.class);
+        when(request.getAttribute("cachedBodyRequest")).thenReturn(cached);
+        when(cached.getCachedBody()).thenReturn("{\"resourceType\":\"Bundle\",\"entry\":[]}");
+
+        // Act
+        ResponseEntity<String> response = controller.uploadFhirBundles(request);
+
+        // Assert
+        assertEquals(400, response.getStatusCodeValue());
+        assertEquals("Invalid FHIR bundle provided.", response.getBody());
+    }
+
+    @Test
+    void testUploadHl7Message_CachedAttributeMissing_BadRequest() {
+        // Arrange: Direct call with missing "cachedBodyRequest" attribute
+        MessageController controller = new MessageController(messageProcessor);
+        HttpServletRequest request = Mockito.mock(HttpServletRequest.class);
+        when(request.getAttribute("cachedBodyRequest")).thenReturn(null);
+
+        // Act
+        ResponseEntity<String> response = controller.uploadHl7Message(request);
+
+        // Assert
+        assertEquals(400, response.getStatusCodeValue());
+        assertEquals("Request body could not be read.", response.getBody());
+    }
+
+    @Test
+    void testUploadHl7Message_BlankBody_BadRequest() {
+        // Arrange: Cached request present but body blank -> 400
+        MessageController controller = new MessageController(messageProcessor);
+        HttpServletRequest request = Mockito.mock(HttpServletRequest.class);
+        CachedBodyHttpServletRequest cached = Mockito.mock(CachedBodyHttpServletRequest.class);
+        when(request.getAttribute("cachedBodyRequest")).thenReturn(cached);
+        when(cached.getCachedBody()).thenReturn("   ");
+
+        // Act
+        ResponseEntity<String> response = controller.uploadHl7Message(request);
+
+        // Assert
+        assertEquals(400, response.getStatusCodeValue());
+        assertEquals("Invalid HL7 message provided.", response.getBody());
+    }
+
 }
