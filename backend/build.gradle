@@ -36,7 +36,7 @@ dependencies {
     implementation 'org.springframework.boot:spring-boot-starter-logging'
     implementation 'org.apache.commons:commons-lang3:3.18.0'
     implementation 'jakarta.servlet:jakarta.servlet-api:6.1.0'
-    implementation 'io.github.linuxforhealth:hl7v2-fhir-converter:1.0.10'
+    implementation 'io.github.linuxforhealth:hl7v2-fhir-converter:1.0.19'
     implementation 'com.fasterxml.jackson.core:jackson-databind:2.19.2'
     implementation 'com.fasterxml.jackson.datatype:jackson-datatype-jsr310:2.19.2'
     implementation 'ca.uhn.hapi.fhir:hapi-fhir-base:8.2.1'
