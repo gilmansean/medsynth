@@ -3,7 +3,11 @@ package org.medsynth.backend.service;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.medsynth.backend.domain.Patient;
+import org.medsynth.backend.dto.PatientQuery;
+import org.medsynth.backend.dto.PatientsResponseDto;
+import org.medsynth.backend.exception.InvalidRequestException;
 import org.medsynth.backend.exception.MedSynthException;
+import org.medsynth.backend.exception.ResourceNotFoundException;
 import org.medsynth.backend.repository.DataRepository;
 import org.medsynth.backend.repository.RepositoryProvider;
 import org.medsynth.backend.repository.inmemory.InMemoryRepositoryProvider;
@@ -56,6 +60,7 @@ public class PatientServiceTest {
         patient.setFirstName("First");
         patient.setLastName("Last");
         patient.setAge(new Random().nextInt(101));
+        patient.setGender("unknown");
         return patient;
     }
 
@@ -131,8 +136,10 @@ public class PatientServiceTest {
 
         Patient updatedPatient = new Patient();
         updatedPatient.setId(existingPatient.getId());
-        updatedPatient.setFirstName("Updated"); // Assuming Patient has a name field
-        updatedPatient.setAge(30); // Assuming Patient has an age field
+        updatedPatient.setFirstName("Updated");
+        updatedPatient.setLastName("Patient");
+        updatedPatient.setAge(30);
+        updatedPatient.setGender("unknown");
 
         // Act
         patientService.updatePatient(updatedPatient);
@@ -213,13 +220,15 @@ public class PatientServiceTest {
     }
 
     @Test
-    void testSavePatient_NullId_ThrowsException() {
+    void testSavePatient_NullId_GeneratesId() throws MedSynthException {
         // Arrange
-        Patient patient = new Patient();
+        Patient patient = createValidPatient();
+        patient.setId(null);
 
-        // Act & Assert
-        assertThrows(MedSynthException.class, () ->
-                patientService.savePatient(patient));
+        Patient savedPatient = patientService.savePatient(patient);
+
+        assertNotNull(savedPatient.getId());
+        assertSame(patient, patientService.getPatient(savedPatient.getId()));
     }
 
     @Test
@@ -234,5 +243,46 @@ public class PatientServiceTest {
 
         // Assert
         assertNull(foundPatient);
+    }
+
+    @Test
+    void searchPatients_filtersAndPaginates() throws MedSynthException {
+        patientService.savePatient(new Patient("1", "Ada", "Lovelace", 36, "female"));
+        patientService.savePatient(new Patient("2", "Grace", "Hopper", 85, "female"));
+        patientService.savePatient(new Patient("3", "Alan", "Turing", 41, "male"));
+
+        PatientsResponseDto result = patientService.searchPatients(
+                new PatientQuery(1, 1, 30, 50, "ada", "female")
+        );
+
+        assertEquals(1, result.totalCount());
+        assertEquals("1", result.patients().getFirst().id());
+    }
+
+    @Test
+    void searchPatients_rejectsInvalidRangesAndPages() throws MedSynthException {
+        patientService.savePatient(new Patient("1", "Ada", "Lovelace", 36, "female"));
+
+        assertThrows(
+                InvalidRequestException.class,
+                () -> patientService.searchPatients(
+                        new PatientQuery(1, 10, 50, 20, null, null)
+                )
+        );
+        assertThrows(
+                InvalidRequestException.class,
+                () -> patientService.searchPatients(
+                        new PatientQuery(2, 10, null, null, null, null)
+                )
+        );
+    }
+
+    @Test
+    void requirePatient_returnsPatientOrThrowsNotFound() throws MedSynthException {
+        Patient patient = new Patient("1", "Ada", "Lovelace", 36, "female");
+        patientService.savePatient(patient);
+
+        assertSame(patient, patientService.requirePatient("1"));
+        assertThrows(ResourceNotFoundException.class, () -> patientService.requirePatient("missing"));
     }
 }

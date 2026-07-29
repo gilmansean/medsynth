@@ -1,212 +1,163 @@
-# MedSynth: Modular Health Data Integration Platform
+# MedSynth
 
-**MedSynth** is a modular, high-performance system designed to ingest, validate, and process synthetic FHIR-compliant
-healthcare data. Its focus is on enabling seamless integration, secure in-memory handling of data, and providing tools
-for visualization and analytics.
+MedSynth is a work-in-progress platform for ingesting, exploring, and analyzing **synthetic** healthcare data. It
+combines a Spring Boot API, a React dashboard, and Python data-generation and ingestion tools to demonstrate modular
+system design around FHIR R4 and HL7v2 workflows.
 
-This project is built as a **multi-module system** to ensure scalability, modularity, and narrative clarity, adhering to
-modern software design principles. Each module is developed independently, with a specific focus, and together they form
-a cohesive ecosystem for handling synthetic healthcare data.
+> **Project status:** Active portfolio development. The backend and frontend are functional, while analytics tooling and
+> end-to-end orchestration are still being consolidated. See the [portfolio roadmap](med_synth_portfolio_roadmap.md) for
+> planned work.
 
----
+## What this project demonstrates
 
-## Project Goals
+- FHIR R4 and HL7v2 message ingestion
+- Extensible resource handlers and transaction planning
+- Repository abstraction with in-memory, flat-file, and MySQL implementations
+- A documented REST API with OpenAPI and Swagger UI
+- Metrics through Spring Boot Actuator, Micrometer, and Prometheus
+- A React and TypeScript dashboard with patient search, detail, and summary views
+- Python utilities for generating and ingesting synthetic test data
+- Backend unit and web-layer testing with an enforced JaCoCo coverage threshold
 
-The goals of the MedSynth platform are as follows:
+## Architecture
 
-- Ingest and query **synthetic** FHIR data using a scalable, reusable backend API.
-- Provide an interactive **React-based frontend** dashboard for data visualization and exploration.
-- Enable advanced **data analytics** through a Python module for statistical and condition-based reports.
-- Ensure all modules work together seamlessly, emphasizing modularity and maintainability.
-- Follow modern design practices including Zally API guidelines, OpenAPI-driven development, and comprehensive CI
-  pipelines.
+| Module      | Stack                                   | Responsibility                                            |
+|-------------|-----------------------------------------|-----------------------------------------------------------|
+| `backend`   | Java 23, Spring Boot, Gradle, HAPI FHIR | Ingest, process, store, and expose synthetic patient data |
+| `frontend`  | React 19, TypeScript, Vite, React Query | Dashboard, patient search, and patient details            |
+| `analytics` | Python 3                                | Generate, ingest, export, and analyze synthetic datasets  |
 
-[Read the detailed design overview here.](medsynth-design.md)
+The frontend calls the versioned REST API under `/v1`. Python scripts can generate synthetic records and submit data to
+the same backend. The backend translates supported FHIR resources into domain objects through resource-specific handlers
+and a repository abstraction.
 
----
+For design decisions and planned data flows, see [medsynth-design.md](medsynth-design.md).
 
-## System Architecture
+## Current capabilities
 
-The MedSynth platform is composed of three core modules. **Note**: The **frontend** and **analytics** modules are
-currently placeholders, while the **backend** module is functional but still a work in progress.
+- Patient CRUD endpoints
+- Paginated patient search with name, age, and gender filters
+- Validated request DTOs with RFC 9457 Problem Details errors
+- FHIR bundle ingestion and resource-handler dispatch
+- HL7v2-to-FHIR conversion support
+- Summary statistics for patient count, average age, and gender distribution
+- Dashboard and patient browsing UI
+- Prometheus-compatible application metrics
 
-### 1. **Backend**
+All bundled example data is synthetic. MedSynth is not intended to process real protected health information or provide
+clinical guidance.
 
-A Java-based backend built using **Spring Boot** and **Gradle** to process and expose RESTful APIs for FHIR-compliant
-synthetic data. It serves as the core engine for ingestion, validation, and retrieval of patient and transaction data.
+## Run locally
 
-📘 [Read the Backend README for details.](./backend/README.md)
+### One-command demo
 
----
+With Docker running:
 
-### 2. **Frontend**
+```bash
+docker compose up --build
+```
 
-A **React**-powered frontend application designed to provide a user-friendly interface for interacting with data. It
-will include features such as:
+Compose builds the backend and frontend, waits for the backend health check, and seeds 20 deterministic synthetic
+patients. Open:
 
-- A dashboard for data insights.
-- Search functionality with filtering capabilities.
-- Detailed patient views.
+- Dashboard: `http://localhost:5173`
+- Swagger UI: `http://localhost:8080/swagger-ui.html`
+- Backend health: `http://localhost:8080/actuator/health`
+- Prometheus metrics: `http://localhost:8080/actuator/prometheus`
 
-📘 _[Read the Frontend README for details.](./frontend/README.md)_  
-_**Note:** The frontend is currently a stubbed placeholder and not yet implemented._
+Set `SEED_PATIENT_COUNT` to change the demo dataset:
 
----
+```bash
+SEED_PATIENT_COUNT=50 docker compose up --build
+```
 
-### 3. **Analytics Module**
+See the [demo walkthrough](docs/demo.md) for a short portfolio tour.
 
-A **Python-based analytics module** to provide statistical summaries and deeper insights into the patient data. It
-computes:
-
-- Metrics such as age and gender distributions.
-- Condition frequencies.
-- Vital trends and anomalies.
-
-📘 _[Read the Analytics Module README for details.](./analytics/README.md)_  
-_**Note:** The analytics module is currently a stubbed placeholder and not yet implemented._
-
----
-
-## Features
-
-- **FHIR Compliance**: Complete support for FHIR R4 standards to ensure interoperability.
-- **End-to-End Modularity**: Each module is independently deployable and testable, ensuring high flexibility.
-- **Zally API Compliance**: RESTful API designed following Zalando's guidelines for scalability and reusability.
-- **Ephemeral and Synthetic Data**: Data is synthetic and stored only temporarily in memory, ensuring no persistence of
-  PHI.
-- **Seamless Integration of Modules**: Backend, frontend, and analytics modules are cohesive yet loosely coupled for
-  easy extensibility.
-- **Extensible Design**: Modular architecture allows for additional plug-ins (e.g., future database support, new UI
-  components, analytics pipelines).
-
----
-
-## Technology Stack
-
-Each module in the project utilizes the best available tools and frameworks for its intended purpose:
-
-| Module          | Technology Stack                                                   |
-|-----------------|--------------------------------------------------------------------|
-| Backend (API)   | Java 24, Spring Boot, Gradle, OpenAPI, JUnit 5, Mockito, HAPI-FHIR |
-| Frontend (UI)   | React (Vite, React Query), Chart.js, Bootstrap, TypeScript         |
-| Analytics (CLI) | Python 3, Pandas, Matplotlib, CLI-based or callable APIs           |
-| DevOps          | GitHub Actions, Docker, Zally API Linter                           |
-
----
-
-## Development and Design Overview
-
-The design philosophy of MedSynth emphasizes adherence to standards, modular solutions, and simplicity through the
-following key practices:
-
-1. **OpenAPI-Driven Backend Design**: The backend API is developed following OpenAPI specifications and validated
-   against Zally rules to ensure best RESTful practices.
-2. **React Componentization**: A highly componentized UI design allows easy extension of features in the frontend
-   module.
-3. **Python Analytics Module**: Lightweight, scriptable, and callable for performing advanced analytics and feeding back
-   structured insights.
-
-For a detailed explanation of the system's architecture and design, refer to
-the [MedSynth Design overview](./docs/medsynth-design.md).
-
----
-
-## Installation and Usage
-
-The project is divided into three modules that can be built and run independently. Here's a high-level guide on setting
-up the system:
+### Run modules directly
 
 ### Prerequisites
 
-- **Java 24**, **Node.js 18+**, and **Python 3.9+** installed on your development environment.
-- **Gradle** and **npm** for dependency management.
-- **Docker** (optional) for containerized deployment.
+- JDK 23
+- Node.js 20 or newer
+- Python 3.9 or newer for analytics scripts
 
-### Backend Setup
+#### Backend
 
-1. Navigate to the backend module:
-   ```bash
-   cd backend
-   ```
-2. Build and run the backend:
-   ```bash
-   ./gradlew bootRun
-   ```
-3. The backend will run at `http://localhost:8080`.
+```bash
+cd backend
+./gradlew bootRun
+```
 
-📘 [Backend README for more details.](./backend/README.md)
+The API starts at `http://localhost:8080`. Swagger UI is available at `http://localhost:8080/swagger-ui.html`.
 
----
+Run backend verification with:
 
-### Frontend Setup
+```bash
+./gradlew test
+```
 
-The **frontend** module is still a placeholder, but here is how you can set up the environment for future development:
+#### Frontend
 
-1. Navigate to the frontend module:
-   ```bash
-   cd frontend
-   ```
-2. Install dependencies:
-   ```bash
-   npm install
-   ```
-3. Run the frontend locally (when implemented):
-   ```bash
-   npm run dev
-   ```
-4. The frontend will be accessible at `http://localhost:5173`.
+In a second terminal:
 
-📘 [Frontend README for more details.](./frontend/README.md)
+```bash
+cd frontend
+npm install
+npm run dev
+```
 
----
+Vite serves the UI at `http://localhost:5173` and proxies `/v1` requests to the backend. For a custom API location, copy
+`frontend/.env.example` to an appropriate local environment file and change `VITE_API_BASE_URL`.
 
-### Analytics Module Setup
+Verify the frontend with:
 
-The **analytics** module is currently a placeholder. Once implemented, it will function with the following general
-setup:
+```bash
+npm run lint
+npm run build
+```
 
-1. Navigate to the Python analytics module:
-   ```bash
-   cd analytics
-   ```
-2. Create and activate a virtual environment:
-   ```bash
-   python -m venv venv
-   source venv/bin/activate  # On Windows: venv\Scripts\activate
-   ```
-3. Install dependencies:
-   ```bash
-   pip install -r requirements.txt
-   ```
+#### Analytics utilities
 
-📘 [Analytics Module README for more details.](./analytics/README.md)
+```bash
+cd analytics
+python -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+```
 
----
+The supported CLI can seed the backend, inspect patients and statistics, or analyze a local JSON array:
 
-## Contribution Guidelines
+```bash
+python -m analytics.main --help
+python -m analytics.main seed --count 20 --seed 42
+python -m analytics.main stats
+```
 
-We encourage contributions to make MedSynth even better! Please follow these steps when contributing:
+See [analytics/README.md](analytics/README.md) for all workflows.
 
-1. Fork the repository and create a new branch for your feature or bugfix.
-2. Implement your changes and ensure they comply with project standards.
-3. Submit a pull request for review.
+## API documentation
 
----
+- [Checked-in OpenAPI specification](backend/src/docs/openapi/medSynthOpenApi.json)
+- [Backend module guide](backend/README.md)
+- [Frontend module guide](frontend/README.md)
+- [Analytics module guide](analytics/README.md)
+- [Architecture and trade-offs](docs/architecture.md)
+- [Demo walkthrough](docs/demo.md)
+
+## Roadmap
+
+Current automated verification covers backend tests and coverage, frontend lint/build/component tests, a Playwright
+browser smoke test, analytics tests, a container smoke test, CodeQL analysis, and pull-request dependency review through
+GitHub Actions.
+
+The next portfolio milestones are:
+
+1. Add screenshots or a short demo recording.
+2. Add optional Prometheus/Grafana dashboards.
+3. Deploy an optional public demonstration environment.
+
+Detailed acceptance criteria are tracked in [med_synth_portfolio_roadmap.md](med_synth_portfolio_roadmap.md).
 
 ## License
 
-MedSynth is released under the [MIT License](./LICENSE). Feel free to use, extend, and distribute this project as per
-the license terms.
-
----
-
-## Contact and Support
-
-For inquiries, feature requests, or collaboration opportunities, please contact *
-*[gilman.sean@gmail.com](mailto:gilman.sean@gmail.com)**.
-
----
-
-This README serves as a high-level overview of the MedSynth platform. Please visit the linked module-specific README
-files for detailed instructions and information about each module. Together, we aim to build a scalable, robust, and
-modular platform for FHIR-compliant health data integration!
+Licensed under the [MIT License](LICENSE).

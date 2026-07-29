@@ -44,6 +44,10 @@ class MedSynthAPI(APIClient):
         """Fetch the statistics summary."""
         return self.get("/v1/stats/summary")
 
+    def create_patient(self, patient):
+        """Create a synthetic patient."""
+        return self.post("/v1/patients", json=patient)
+
     def submit_fhir(self, fhir_bundle):
         """Submit a FHIR bundle."""
         headers = {"Content-Type": "application/fhir+json"}

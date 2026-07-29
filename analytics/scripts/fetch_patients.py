@@ -10,6 +10,8 @@ def fetch_all_patients(page, page_size):
     """Fetch a paginated list of patients."""
     params = {"page": page, "pageSize": page_size}
     try:
+        print(f"GET URL: {BASE_URL}")
+        print(f"Params: {params}")
         response = requests.get(BASE_URL, params=params)
         if response.status_code == 200:
             data = response.json()

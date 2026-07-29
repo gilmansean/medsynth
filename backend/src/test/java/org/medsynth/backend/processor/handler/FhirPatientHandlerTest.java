@@ -33,7 +33,7 @@ class FhirPatientHandlerTest {
         Patient mockFhirPatient = createMockFhirPatient();
 
         // Act
-        doNothing().when(patientService).savePatient(any());
+        when(patientService.savePatient(any())).thenAnswer(invocation -> invocation.getArgument(0));
         fhirPatientHandler.apply(getEntryIntent(mockFhirPatient, Action.SAVE));
 
         // Assert
@@ -228,7 +228,7 @@ class FhirPatientHandlerTest {
     void apply_SavePatient_ShouldCallFindAfterSave() throws Exception {
         // Arrange
         Patient p = createMockFhirPatient();
-        doNothing().when(patientService).savePatient(any());
+        when(patientService.savePatient(any())).thenAnswer(invocation -> invocation.getArgument(0));
         when(patientService.getPatient("1"))
                 .thenReturn(org.medsynth.backend.domain.Patient.fromFhir(p));
 

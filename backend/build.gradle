@@ -28,6 +28,7 @@ repositories {
 dependencies {
     implementation 'org.springframework.boot:spring-boot-starter'
     implementation 'org.springframework.boot:spring-boot-starter-web'
+    implementation 'org.springframework.boot:spring-boot-starter-validation'
     implementation 'org.springframework.boot:spring-boot-starter-actuator'
     implementation("org.springdoc:springdoc-openapi-starter-webmvc-ui:2.8.9") {
         exclude group: 'org.apache.commons', module: 'commons-lang3'
@@ -138,20 +139,3 @@ tasks.javadoc {
     options.addStringOption('Xdoclint:none', '-quiet')
 
 }
-
-// Task to copy Javadocs to the src/docs directory
-tasks.register('copyJavadocs', Copy) {
-    // Use a provider to access the output directory without issues
-    from(tasks.named('javadoc').map { it.destinationDir })
-    into("$projectDir/src/docs/javadocs")  // Target directory for copied docs
-
-    // Ensure this task depends on the Javadoc generation
-    dependsOn(tasks.named('javadoc'))
-}
-
-
-// Hook the copyJavadocs task to the build process
-tasks.named('build') {
-    finalizedBy('copyJavadocs')
-}
-

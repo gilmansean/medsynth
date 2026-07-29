@@ -216,6 +216,23 @@
               "type": "string"
             },
             "example": "female"
+          },
+          {
+            "name": "ageMax",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "name",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
           }
         ],
         "responses": {
@@ -256,6 +273,16 @@
           "patients-controller"
         ],
         "operationId": "createPatient",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PatientDto"
+              }
+            }
+          },
+          "required": true
+        },
         "responses": {
           "200": {
             "description": "OK",
@@ -370,25 +397,39 @@
           "firstName": {
             "type": "string",
             "description": "First name of the patient",
-            "example": "John"
+            "example": "John",
+            "maxLength": 100,
+            "minLength": 0
           },
           "lastName": {
             "type": "string",
             "description": "Last name of the patient",
-            "example": "Doe"
+            "example": "Doe",
+            "maxLength": 100,
+            "minLength": 0
           },
           "age": {
             "type": "integer",
             "format": "int32",
             "description": "Age of the patient",
-            "example": 25
+            "example": 25,
+            "maximum": 130,
+            "minimum": 0
           },
           "gender": {
             "type": "string",
-            "description": "Gender of the patient (e.g., male or female)",
-            "example": "male"
+            "description": "FHIR administrative gender",
+            "example": "male",
+            "minLength": 1,
+            "pattern": "(?i)male|female|other|unknown"
           }
-        }
+        },
+        "required": [
+          "age",
+          "firstName",
+          "gender",
+          "lastName"
+        ]
       },
       "StatsSummaryDto": {
         "type": "object",

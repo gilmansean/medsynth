@@ -1,7 +1,5 @@
 package org.medsynth.backend.controller;
 
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.ObjectMapper;
 import io.micrometer.core.annotation.Counted;
 import io.micrometer.core.annotation.Timed;
 import io.swagger.v3.oas.annotations.Operation;
@@ -9,27 +7,26 @@ import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.media.Content;
 import io.swagger.v3.oas.annotations.media.Schema;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
-import jakarta.servlet.http.HttpServletRequest;
-import lombok.extern.slf4j.Slf4j;
+import jakarta.validation.Valid;
 import org.medsynth.backend.domain.Patient;
 import org.medsynth.backend.dto.PatientDto;
+import org.medsynth.backend.dto.PatientQuery;
 import org.medsynth.backend.dto.PatientsResponseDto;
+import org.medsynth.backend.exception.InvalidRequestException;
 import org.medsynth.backend.exception.MedSynthException;
 import org.medsynth.backend.service.PatientService;
-import org.medsynth.backend.servlet.http.CachedBodyHttpServletRequest;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
-
-import java.util.List;
-import java.util.stream.Collectors;
 
 /**
  * Controller responsible for managing patient-related operations for version 1 of the API.
@@ -38,7 +35,6 @@ import java.util.stream.Collectors;
  */
 @RestController
 @RequestMapping("/v1/patients")
-@Slf4j
 public class PatientsController {
 
     private final PatientService patientService;
@@ -76,29 +72,13 @@ public class PatientsController {
             @RequestParam(defaultValue = "1") int page,
             @RequestParam(defaultValue = "10") int pageSize,
             @RequestParam(required = false) Integer ageMin,
+            @RequestParam(required = false) Integer ageMax,
+            @RequestParam(required = false) String name,
             @RequestParam(required = false) String gender
     ) {
-        List<PatientDto> filteredPatients = patientService.listPatients().stream()
-                .filter(patient -> (ageMin == null || patient.getAge() >= ageMin))
-                .filter(patient -> (gender == null || patient.getGender().equalsIgnoreCase(gender)))
-                .map(Patient::toDto)
-                .collect(Collectors.toList());
-
-        int totalCount = filteredPatients.size();
-        if (totalCount < 1) {
-            return ResponseEntity.ok(new PatientsResponseDto(List.of(), totalCount, page, pageSize));
-        }
-        int fromIndex = Math.min((page - 1) * pageSize, totalCount);
-        int toIndex = Math.min(fromIndex + pageSize, totalCount);
-        if (fromIndex < 0
-                || toIndex < 0
-                || fromIndex >= totalCount
-                || toIndex >= totalCount) {
-            return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(null);
-        }
-        List<PatientDto> paginatedPatients = filteredPatients.subList(fromIndex, toIndex);
-
-        return ResponseEntity.ok(new PatientsResponseDto(paginatedPatients, totalCount, page, pageSize));
+        return ResponseEntity.ok(patientService.searchPatients(
+                new PatientQuery(page, pageSize, ageMin, ageMax, name, gender)
+        ));
     }
 
     /**
@@ -126,13 +106,26 @@ public class PatientsController {
     public ResponseEntity<PatientDto> getPatientById(
             @PathVariable("patient-id") String patientId
     ) {
-        Patient patient = patientService.getPatient(patientId);
+        return ResponseEntity.ok(patientService.requirePatient(patientId).toDto());
+    }
 
-        if (patient != null) {
-            return ResponseEntity.ok(patient.toDto());
-        } else {
-            return ResponseEntity.status(HttpStatus.NOT_FOUND).body(null);
-        }
+    /**
+     * Handles the creation of a new patient. This method consumes a JSON payload
+     * containing patient details and saves the new patient if the data is valid.
+     * Appropriate HTTP status codes are returned based on the outcome.
+     *
+     * @param patientDto validated patient details
+     * @return a ResponseEntity containing the created patient
+     * @throws MedSynthException if the patient violates a domain rule
+     */
+    @PostMapping(consumes = "application/json")
+    @Timed(value = "medsynth.patients.create.timed", description = "Time taken to create a new patient")
+    @Counted(value = "medsynth.patients.create.count", description = "Number of times patient create endpoint was called")
+    public ResponseEntity<PatientDto> createPatient(
+            @Valid @RequestBody PatientDto patientDto
+    ) throws MedSynthException {
+        Patient created = patientService.savePatient(Patient.fromDto(patientDto));
+        return ResponseEntity.status(HttpStatus.CREATED).body(created.toDto());
     }
 
     /**
@@ -165,32 +158,18 @@ public class PatientsController {
     @PutMapping(value = "/{patient-id}", consumes = "application/json")
     @Timed(value = "medsynth.patients.update.timed", description = "Time taken to update patient details")
     @Counted(value = "medsynth.patients.update.count", description = "Number of times patient details endpoint was called")
-    public ResponseEntity<PatientDto> updatePatient(@PathVariable("patient-id") String patientId, HttpServletRequest request) throws JsonProcessingException {
-        // Read the raw request InputStream
-        CachedBodyHttpServletRequest cachedRequest = (CachedBodyHttpServletRequest) request.getAttribute("cachedBodyRequest");
-        if (cachedRequest == null) {
-            log.error("Request body could not be read.");
-            return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(null);
-        }
-
-        // Parse the JSON body into a Bundle
-        String jsonBody = cachedRequest.getCachedBody();
-        PatientDto patientDto = new ObjectMapper().readValue(jsonBody, PatientDto.class);
-
-        if (patientId == null
-                || patientId.isBlank()
-                || patientDto == null
+    public ResponseEntity<PatientDto> updatePatient(
+            @PathVariable("patient-id") String patientId,
+            @Valid @RequestBody PatientDto patientDto
+    ) throws MedSynthException {
+        if (patientId.isBlank()
                 || patientDto.id() == null
                 || !patientDto.id().equals(patientId)) {
-            return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(null);
+            throw new InvalidRequestException("Path patient ID must match the request body ID.");
         }
-
-        try {
-            patientService.updatePatient(Patient.fromDto(patientDto));
-        } catch (MedSynthException e) {
-            return ResponseEntity.status(HttpStatus.NOT_FOUND).body(null);
-        }
-        return ResponseEntity.ok(patientService.getPatient(patientId).toDto());
+        patientService.requirePatient(patientId);
+        patientService.updatePatient(Patient.fromDto(patientDto));
+        return ResponseEntity.ok(patientService.requirePatient(patientId).toDto());
     }
 
     /**
@@ -215,11 +194,11 @@ public class PatientsController {
     @Timed(value = "medsynth.patients.delete.timed", description = "Time taken to delete patient record")
     @Counted(value = "medsynth.patients.delete.count", description = "Number of times patient delete endpoint was called")
     public ResponseEntity<Void> deletePatient(@PathVariable("patient-id") String patientId) {
-        if (patientId == null || patientId.isBlank()) {
-            return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(null);
+        if (patientId.isBlank()) {
+            throw new InvalidRequestException("Patient ID must not be blank.");
         }
+        patientService.requirePatient(patientId);
         patientService.deletePatient(patientId);
         return ResponseEntity.noContent().build();
     }
-
 }

@@ -1,0 +1,36 @@
+# macOS
+.DS_Store
+
+# IDEs
+.idea/
+*.iml
+
+# Java / Gradle
+.gradle/
+**/build/
+backend/src/docs/javadocs/
+logs/
+*.log
+
+# Node / Vite
+node_modules/
+dist/
+coverage/
+.coverage
+playwright-report/
+test-results/
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Local tooling
+.codegpt/

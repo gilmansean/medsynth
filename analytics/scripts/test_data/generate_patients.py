@@ -10,17 +10,23 @@ API_URL = os.getenv("API_BASE_URL", "http://localhost:8080/v1/patients")
 
 def create_patient(name, age, gender, email, phone):
     """Send a POST request to create a patient in the backend."""
+    first_name, sep, rest = name.strip().partition(" ")
+    last_name = rest.strip() if sep else "Test"
+
     payload = {
-        "name": name,
+        "firstName": first_name,
+        "lastName": last_name,
         "age": age,
         "gender": gender,
         "email": email,
         "phone": phone
     }
-    response = requests.post(API_URL, json=payload)
+    print(f"POST URL: {API_URL}")
+    print(f"Posting patient: {payload}")
+    response = requests.post(API_URL, json=payload, headers={"Content-Type": "application/json"})
 
     if response.status_code == 201:
-        print(f"✅ Successfully created patient: {name}")
+        print(f"✅ Successfully created patient: {response.json()}")
     else:
         print(f"❌ Failed to create patient: {response.status_code} - {response.text}")
 

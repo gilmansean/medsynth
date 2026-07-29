@@ -1,0 +1,10 @@
+.git
+.idea
+**/.DS_Store
+**/.gradle
+**/build
+**/node_modules
+**/dist
+**/.venv
+**/__pycache__
+**/*.iml

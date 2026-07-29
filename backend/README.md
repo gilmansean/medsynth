@@ -33,7 +33,7 @@ Key responsibilities of the backend include:
 
 ## Technology Stack
 
-- **Language**: Java 24
+- **Language**: Java 23
 - **Framework**: Spring Boot
 - **Build Tool**: Gradle
 - **API Documentation**: OpenAPI 3.1
@@ -44,13 +44,14 @@ Key responsibilities of the backend include:
 
 ## Installation and Setup
 
-Follow these steps to build and run the backend module. Ensure you have **Java 24** and **Gradle** installed.
+Follow these steps to build and run the backend module. Ensure you have **Java 23** installed. The Gradle wrapper is
+included.
 
 ### Build and Run
 
 1. Clone the repository and navigate to the `backend` module:
    ```bash
-   git clone https://github.com/your-repo/medsynth.git
+   git clone https://github.com/gilmansean/medsynth.git
    cd medsynth/backend
    ```
 
@@ -93,25 +94,13 @@ descriptions, methods, and their usage.
 These JavaDocs are especially useful for developers working with or extending the backend module. They document methods,
 parameters, return types, and provide insights into the internal structure and functionality of the application.
 
-After building the project, the JavaDocs can be found at:
+Generate JavaDocs with:
 
-📄 [Access the JavaDocs](./src/docs/javadocs/index.html)
+```bash
+./gradlew javadoc
+```
 
-**How to Generate JavaDocs**:
-
-1. Build the project:
-   ```bash
-   ./gradlew build
-   ```
-2. JavaDocs will be generated automatically and copied to:
-   ```
-   src/docs/javadocs/
-   ```
-
-**Usage**:
-
-- Open the `index.html` file in a web browser to explore the documentation.
-- Use them as a reference for understanding or extending the backend module codebase.
+Open `build/docs/javadoc/index.html`. Generated JavaDocs are intentionally excluded from source control.
 
 ---
 
@@ -162,8 +151,8 @@ The backend APIs are developed following Zally's RESTful API guidelines:
 ### 6. **Testing and CI**
 
 - Unit test cases are written using **JUnit 5** and **Mockito** for robust testing.
-- APIs are tested against the OpenAPI spec using automated tools.
-- CI pipelines, run via **GitHub Actions**, validate builds and test coverage.
+- The Gradle `check` lifecycle enforces an 85% JaCoCo coverage threshold.
+- GitHub Actions automation is planned but not yet included.
 
 ---
 

@@ -35,6 +35,7 @@ public class WebMvcConfig implements WebMvcConfigurer {
 
     @Override
     public void addInterceptors(InterceptorRegistry registry) {
-        registry.addInterceptor(requestBodyCachingInterceptor);
+        registry.addInterceptor(requestBodyCachingInterceptor)
+                .excludePathPatterns("/v1/patients", "/v1/patients/**");
     }
 }

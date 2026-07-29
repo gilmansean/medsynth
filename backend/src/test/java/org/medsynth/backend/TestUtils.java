@@ -19,14 +19,17 @@ public class TestUtils {
 
     public static String getPatientJson() {
         if (patientJson == null) {
-            try {
-                patientJson = loadTestFile("patient.json");
-            } catch (IOException e) {
-                //TODO this is a bad way to handle it but I am tired and don't care
-                patientJson = "unable to load file";
-            }
+            patientJson = loadRequiredTestFile("patient.json");
         }
         return patientJson;
+    }
+
+    private static String loadRequiredTestFile(String fileName) {
+        try {
+            return loadTestFile(fileName);
+        } catch (IOException exception) {
+            throw new IllegalStateException("Unable to load required test fixture: " + fileName, exception);
+        }
     }
 
     public static String loadTestFile(String fileName) throws IOException {
@@ -46,24 +49,14 @@ public class TestUtils {
 
     public static String getAtomicBundleJson() {
         if (atomicBundleJson == null) {
-            try {
-                atomicBundleJson = loadTestFile("atomicbundle.json");
-            } catch (IOException e) {
-                //TODO this is a bad way to handle it but I am tired and don't care
-                atomicBundleJson = "unable to load file";
-            }
+            atomicBundleJson = loadRequiredTestFile("atomicbundle.json");
         }
         return atomicBundleJson;
     }
 
     public static String getNonAtomicBundleJson() {
         if (nonAtomicBundleJson == null) {
-            try {
-                nonAtomicBundleJson = loadTestFile("nonatomicbundle.json");
-            } catch (IOException e) {
-                //TODO this is a bad way to handle it but I am tired and don't care
-                nonAtomicBundleJson = "unable to load file";
-            }
+            nonAtomicBundleJson = loadRequiredTestFile("nonatomicbundle.json");
         }
         return nonAtomicBundleJson;
     }

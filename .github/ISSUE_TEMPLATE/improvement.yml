@@ -1,0 +1,40 @@
+name: Portfolio improvement
+description: Propose a scoped engineering or presentation improvement
+title: "[Improvement] "
+labels: [ "enhancement" ]
+body:
+  - type: textarea
+    id: outcome
+    attributes:
+      label: Desired outcome
+      description: Describe the user or portfolio value, not only the implementation.
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: Proposed scope
+      description: List the smallest coherent set of changes.
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+      placeholder: |
+        - [ ] Automated verification added or updated
+        - [ ] Documentation updated
+        - [ ] Demo path verified
+    validations:
+      required: true
+  - type: dropdown
+    id: milestone
+    attributes:
+      label: Portfolio milestone
+      options:
+        - Quality hardening
+        - Portfolio presentation
+        - Deployment
+        - Stretch / showcase
+    validations:
+      required: true

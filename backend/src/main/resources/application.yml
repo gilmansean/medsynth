@@ -1,0 +1,37 @@
+spring:
+  application:
+    name: backend
+  http:
+    encoding:
+      charset: UTF-8
+      enabled: true
+      force: true
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health, prometheus, metrics
+  endpoint:
+    health:
+      show-details: when_authorized
+  metrics:
+    export:
+      prometheus:
+        enabled: true
+  health:
+    diskspace:
+      threshold: 10MB
+
+medsynth:
+  repository:
+    type: inmemory
+  ingest:
+    missing-handler-policy: WARN_DROP
+
+logging:
+  level:
+    root: INFO
+    org.springframework.web: ERROR
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} - %msg%n"

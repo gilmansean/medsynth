@@ -60,7 +60,6 @@ public class StatsController {
                 .average()
                 .orElse(0.0);
 
-        //TODO: create a stats service to calculate some real stats.  Then we can expand out the tests for this
         Map<String, Long> genderDistribution = patients.stream()
                 .map(Patient::toDto)
                 .collect(Collectors.groupingBy(org.medsynth.backend.dto.PatientDto::gender, Collectors.counting()));
